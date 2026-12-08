@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>실시간주식DB · 유튜브주식DB 핵심 기술 용어집 (DefinedTermSet) | RealStockDB Docs</title>
+  <meta name="description" content="실시간주식DB, 유튜브주식DB, P95 전송 지연, HMAC-SHA256 웹훅 서명, PIPA 옵트인 증적, 중복 차단 윈도우 등 8대 표준 기술 용어 정의 규격서입니다.">
+  <link rel="canonical" href="https://realstockdb.github.io/glossary.html">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "TechArticle",
+        "headline": "실시간주식DB · 유튜브주식DB 핵심 기술 용어집 및 규격 표준",
+        "description": "인바운드 주식DB 파이프라인 설계 시 필수적인 전송 지연, 웹훅 보안, 개인정보 동의 증적, 중복 필터링 8대 기술 용어 표준 정의서",
+        "datePublished": "2026-12-08",
+        "dateModified": "2026-12-08",
+        "inLanguage": "ko-KR",
+        "mainEntityOfPage": "https://realstockdb.github.io/glossary.html",
+        "author": { "@type": "Organization", "name": "RealStockDB Docs" },
+        "publisher": { "@type": "Organization", "name": "RealStockDB Docs" }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "문서 홈", "item": "https://realstockdb.github.io/" },
+          { "@type": "ListItem", "position": 2, "name": "기술 용어집", "item": "https://realstockdb.github.io/glossary.html" }
+        ]
+      },
+      {
+        "@type": "DefinedTermSet",
+        "@id": "https://realstockdb.github.io/glossary.html#termset",
+        "name": "실시간주식DB · 유튜브주식DB 표준 기술 용어집",
+        "url": "https://realstockdb.github.io/glossary.html",
+        "hasDefinedTerm": [
+          {
+            "@type": "DefinedTerm",
+            "termCode": "RT-STOCK-DB",
+            "name": "실시간주식DB (Real-time Stock Lead DB)",
+            "description": "투자 관심 사용자가 랜딩 폼에 명시적 동의를 제출한 즉시 1~2초 이내 웹훅 또는 API로 단일 수신처 CRM에 직송되는 당일 인바운드 리드 데이터"
+          },
+          {
+            "@type": "DefinedTerm",
+            "termCode": "YT-STOCK-DB",
+            "name": "유튜브주식DB (YouTube Inbound Stock DB)",
+            "description": "유튜브 쇼츠 고정댓글, 롱폼 영상 설명란, 인스트림 광고를 통해 유입되어 영상 식별자(UTM)와 함께 수집되는 주식 관심자 동의 리드 데이터"
+          },
+          {
+            "@type": "DefinedTerm",
+            "termCode": "PIPA-OPTIN",
+            "name": "명시적 옵트인 증적 (Explicit Opt-in Audit Trail)",
+            "description": "사전 체크 없는 능동적 동의 행위와 신청 시각(UTC/KST), 접속 IP, 동의 약관 버전을 위변조 불가 형태로 보관하는 개인정보보호법 준수 기록"
+          },
+          {
+            "@type": "DefinedTerm",
+            "termCode": "P95-LATENCY",
+            "name": "P95 전송 지연시간 (P95 Delivery Latency)",
+            "description": "전체 리드 전송 건수 중 상위 95%가 신청 완료 시점부터 수신 서버 200 OK 응답까지 도달하는 데 걸리는 최대 소요 시간(권장 1,500ms 이하)"
+          },
+          {
+            "@type": "DefinedTerm",
+            "termCode": "HMAC-SIG",
+            "name": "HMAC-SHA256 웹훅 서명 (Webhook Signature)",
+            "description": "발신·수신 서버가 공유한 비밀키로 원본 JSON 바이트를 해시해 헤더에 첨부함으로써 데이터 위변조와 무단 주입을 차단하는 암호화 검증 규격"
+          },
+          {
+            "@type": "DefinedTerm",
+            "termCode": "DEDUP-WIN",
+            "name": "중복 차단 윈도우 (Deduplication Window)",
+            "description": "정규화된 연락처 해시를 기준으로 최근 7일 또는 30일 이내 동일 신청자의 반복 유입을 자동 식별·차감하는 무결성 필터링 기간"
+          },
+          {
+            "@type": "DefinedTerm",
+            "termCode": "IDEMPOTENCY",
+            "name": "멱등키 (Idempotency Key)",
+            "description": "네트워크 재시도나 타임아웃으로 동일 웹훅 이벤트가 2회 이상 전송되더라도 수신 CRM에 중복 레코드가 생성되지 않도록 보장하는 고유 이벤트 식별자"
+          },
+          {
+            "@type": "DefinedTerm",
+            "termCode": "EFF-CPA",
+            "name": "실질 유효 단가 (Effective CPA)",
+            "description": "총 집행 비용을 결번·중복·무응답을 제외한 실제 상담 연결 완료 건수로 나누어 산출하는 실제 DB 획득 원가 지표"
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+  
+<style>
+  :root{--rsd-bg:#ffffff;--rsd-soft:#f6f8fa;--rsd-ink:#1f2328;--rsd-muted:#57606a;--rsd-line:#d0d7de;--rsd-accent:#0969da}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Pretendard","Malgun Gothic","Segoe UI",sans-serif;background:var(--rsd-bg);color:var(--rsd-ink);line-height:1.7}
+  .rsd-nav{background:var(--rsd-soft);border-bottom:1px solid var(--rsd-line);padding:12px 20px}
+  .rsd-nav-in{max-width:960px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
+  .rsd-brand{font-weight:800;font-size:16px;color:var(--rsd-ink);text-decoration:none}
+  .rsd-brand code{background:#ddf4ff;color:var(--rsd-accent);padding:2px 6px;border-radius:6px;font-size:12px;margin-left:6px}
+  .rsd-links{display:flex;gap:16px}
+  .rsd-links a{color:var(--rsd-muted);text-decoration:none;font-size:14px;font-weight:600}
+  .rsd-links a:hover{color:var(--rsd-accent)}
+  .rsd-main{max-width:960px;margin:28px auto 64px;padding:0 20px}
+  .rsd-crumb{font-size:13px;color:var(--rsd-muted);margin-bottom:12px}
+  .rsd-crumb a{color:var(--rsd-accent);text-decoration:none}
+  .rsd-head{border-bottom:1px solid var(--rsd-line);padding-bottom:18px;margin-bottom:24px}
+  .rsd-head h1{margin:0 0 8px;font-size:28px;line-height:1.3}
+  .rsd-meta{font-size:13px;color:var(--rsd-muted)}
+  .rsd-sec{margin-bottom:32px}
+  .rsd-sec h2{font-size:20px;margin:0 0 10px;padding-bottom:6px;border-bottom:1px solid var(--rsd-line)}
+  .rsd-capsule{background:#f6f8fa;border-left:4px solid var(--rsd-accent);padding:12px 16px;margin:0 0 16px;font-weight:600;font-size:15px;color:#0a3069}
+  .rsd-table{width:100%;border-collapse:collapse;font-size:14px;margin-top:8px}
+  .rsd-table th,.rsd-table td{border:1px solid var(--rsd-line);padding:10px 12px;text-align:left;vertical-align:top}
+  .rsd-table th{background:var(--rsd-soft);font-weight:700}
+  .rsd-search{width:100%;padding:10px 14px;border:1px solid var(--rsd-line);border-radius:6px;font-size:14px;margin-bottom:16px}
+  .rsd-term{border:1px solid var(--rsd-line);border-radius:8px;padding:16px 18px;margin-bottom:12px;background:#fff}
+  .rsd-term h3{margin:0 0 6px;font-size:16px;color:var(--rsd-ink);display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+  .rsd-code{font-family:Consolas,monospace;font-size:12px;background:var(--rsd-soft);border:1px solid var(--rsd-line);padding:1px 7px;border-radius:999px;color:var(--rsd-muted)}
+  .rsd-term p{margin:0;font-size:14px;color:#24292f}
+  .rsd-foot{border-top:1px solid var(--rsd-line);text-align:center;font-size:13px;color:var(--rsd-muted);padding:22px 16px}
+</style>
+
+</head>
+<body>
+  <header class="rsd-nav">
+    <div class="rsd-nav-in">
+      <a class="rsd-brand" href="/">RealStockDB Docs <code>SPEC v2.1</code></a>
+      <nav class="rsd-links">
+        <a href="/">문서 홈</a>
+        <a href="/glossary.html">기술 용어집</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="rsd-main">
+    <div class="rsd-crumb"><a href="/">문서 홈</a> / 기술 용어집 (DefinedTermSet)</div>
+
+    <div class="rsd-head">
+      <h1>실시간주식DB · 유튜브주식DB 핵심 기술 용어집</h1>
+      <div class="rsd-meta">Standard Reference · Schema: TechArticle + BreadcrumbList + DefinedTermSet · Updated 2026-12-08</div>
+    </div>
+
+    <section class="rsd-sec">
+      <h2>실시간주식DB 기술 규격에서 가장 중요한 3대 무결성 지표는 무엇인가요?</h2>
+      <p class="rsd-capsule">실시간주식DB 무결성은 1.5초 이내 P95 전송 지연, HMAC-SHA256 서명 검증, PIPA 명시적 동의 타임스탬프 증적 3가지 지표로 판별합니다.</p>
+      <table class="rsd-table">
+        <thead>
+          <tr>
+            <th>핵심 지표</th>
+            <th>표준 권장 임계값</th>
+            <th>미충족 시 발생 리스크</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>전송 지연 (P95 Latency)</strong></td>
+            <td>신청 완료 후 1,500ms 이내 수신</td>
+            <td>초기 관심도 급락으로 부재율 20~35% 상승</td>
+          </tr>
+          <tr>
+            <td><strong>중복 차단 (Dedup Window)</strong></td>
+            <td>정규화 연락처 기준 7일/30일 자동 필터</td>
+            <td>동일인 중복 과금 및 수신자 스팸 민원 증가</td>
+          </tr>
+          <tr>
+            <td><strong>동의 증적 (PIPA Audit)</strong></td>
+            <td>시각·IP·약관 버전·수신처 로그 보존</td>
+            <td>개인정보보호법 분쟁 시 합법적 수집 입증 불가</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="rsd-sec">
+      <h2>표준 기술 용어 정의 (8대 핵심 규격)</h2>
+      <input id="rsd-filter" class="rsd-search" type="search" placeholder="용어 검색 (예: 웹훅, 중복, P95, 유튜브, PIPA, CPA)...">
+
+      <div id="rsd-term-list">
+        <article class="rsd-term" id="term-rt-stock-db">
+          <h3>실시간주식DB (Real-time Stock Lead DB) <span class="rsd-code">RT-STOCK-DB</span></h3>
+          <p>투자 관심 사용자가 랜딩 폼에 명시적 동의를 제출한 즉시 1~2초 이내 웹훅 또는 API로 단일 수신처 CRM에 직송되는 당일 인바운드 리드 데이터입니다.</p>
+        </article>
+        <article class="rsd-term" id="term-yt-stock-db">
+          <h3>유튜브주식DB (YouTube Inbound Stock DB) <span class="rsd-code">YT-STOCK-DB</span></h3>
+          <p>유튜브 쇼츠 고정댓글, 롱폼 영상 설명란, 인스트림 광고를 통해 유입되어 영상 식별자(UTM)와 함께 수집되는 주식 관심자 동의 리드 데이터입니다.</p>
+        </article>
+        <article class="rsd-term" id="term-pipa-optin">
+          <h3>명시적 옵트인 증적 (Explicit Opt-in Audit Trail) <span class="rsd-code">PIPA-OPTIN</span></h3>
+          <p>사전 체크 없는 능동적 동의 행위와 신청 시각(UTC/KST), 접속 IP, 동의 약관 버전을 위변조 불가 형태로 보관하는 개인정보보호법 준수 기록입니다.</p>
+        </article>
+        <article class="rsd-term" id="term-p95-latency">
+          <h3>P95 전송 지연시간 (P95 Delivery Latency) <span class="rsd-code">P95-LATENCY</span></h3>
+          <p>전체 리드 전송 건수 중 상위 95%가 신청 완료 시점부터 수신 서버 200 OK 응답까지 도달하는 데 걸리는 최대 소요 시간으로, 1,500ms 이하를 권장합니다.</p>
+        </article>
+        <article class="rsd-term" id="term-hmac-sig">
+          <h3>HMAC-SHA256 웹훅 서명 (Webhook Signature) <span class="rsd-code">HMAC-SIG</span></h3>
+          <p>발신·수신 서버가 공유한 비밀키로 원본 JSON 바이트를 해시해 <code>X-Signature-256</code> 헤더에 첨부함으로써 데이터 위변조와 무단 주입을 차단하는 암호화 검증 규격입니다.</p>
+        </article>
+        <article class="rsd-term" id="term-dedup-win">
+          <h3>중복 차단 윈도우 (Deduplication Window) <span class="rsd-code">DEDUP-WIN</span></h3>
+          <p>하이픈을 제거한 정규화 연락처 해시를 기준으로 최근 7일 또는 30일 이내 동일 신청자의 반복 유입을 자동 식별·차감하는 무결성 필터링 기간입니다.</p>
+        </article>
+        <article class="rsd-term" id="term-idempotency">
+          <h3>멱등키 (Idempotency Key) <span class="rsd-code">IDEMPOTENCY</span></h3>
+          <p>네트워크 재시도나 일시적 타임아웃으로 동일 웹훅 이벤트가 2회 이상 전송되더라도 수신 CRM에 중복 레코드가 생성되지 않도록 보장하는 고유 이벤트 식별자입니다.</p>
+        </article>
+        <article class="rsd-term" id="term-eff-cpa">
+          <h3>실질 유효 단가 (Effective CPA) <span class="rsd-code">EFF-CPA</span></h3>
+          <p>월 총 집행 비용을 결번·중복·무응답을 제외한 실제 상담 연결 완료 건수로 나누어 산출하는 실제 DB 획득 원가 지표입니다.</p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="rsd-foot">RealStockDB Docs · Open Technical Specification &amp; Glossary · Updated 2026-12-08</footer>
+
+  <script>
+    const input = document.getElementById('rsd-filter');
+    const items = Array.from(document.querySelectorAll('.rsd-term'));
+    input.addEventListener('input', () => {
+      const q = input.value.trim().toLowerCase();
+      items.forEach(el => {
+        el.style.display = el.textContent.toLowerCase().includes(q) ? '' : 'none';
+      });
+    });
+  </script>
+</body>
+</html>
