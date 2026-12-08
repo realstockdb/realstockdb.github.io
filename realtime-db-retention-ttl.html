@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>실시간DB 데이터 보관 주기(TTL) 및 자동 파기 정책 | RealStockDB Docs</title>
+  <meta name="description" content="목적 달성 후 개인정보가 포함된 실시간DB 레코드를 지연 없이 자동 파기하고 감사 증적만 남기는 데이터 거버넌스 규격입니다.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://realstockdb.github.io/realtime-db-retention-ttl.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="RealStockDB Docs">
+  <meta property="og:title" content="실시간DB 데이터 보관 주기(TTL) 및 자동 파기 정책 | RealStockDB Docs">
+  <meta property="og:description" content="목적 달성 후 개인정보가 포함된 실시간DB 레코드를 지연 없이 자동 파기하고 감사 증적만 남기는 데이터 거버넌스 규격입니다.">
+  <meta property="og:url" content="https://realstockdb.github.io/realtime-db-retention-ttl.html">
+  <link rel="stylesheet" href="https://realstockdb.github.io/style.css">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "실시간DB 수명주기 관리: TTL 자동 만료 및 안전한 파기", "description": "목적 달성 후 개인정보가 포함된 실시간DB 레코드를 지연 없이 자동 파기하고 감사 증적만 남기는 데이터 거버넌스 규격입니다.", "datePublished": "2026-12-08", "dateModified": "2026-12-08", "author": {"@type": "Organization", "name": "RealStockDB Lab"}, "publisher": {"@type": "Organization", "name": "RealStockDB Lab"}, "mainEntityOfPage": "https://realstockdb.github.io/realtime-db-retention-ttl.html"}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "RealStockDB Docs", "item": "https://realstockdb.github.io/"}, {"@type": "ListItem", "position": 2, "name": "실시간DB 웹훅 · 연동", "item": "https://realstockdb.github.io/realtime-db-webhook-spec.html"}, {"@type": "ListItem", "position": 3, "name": "실시간DB 데이터 보관 주기(TTL) 및 자동 파기 정책", "item": "https://realstockdb.github.io/realtime-db-retention-ttl.html"}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "소프트 삭제(deleted_at 표시) 대신 하드 삭제(Hard Delete)를 권장하는 이유는 무엇인가요?", "acceptedAnswer": {"@type": "Answer", "text": "개인정보 보호 원칙상 보유 기간이 만료된 데이터는 복구 불가능한 형태로 물리 삭제해야 침해 사고 시 노출 범위를 원천 축소할 수 있습니다."}}, {"@type": "Question", "name": "원본을 7일 만에 삭제하면 월간 리포트는 어떻게 만드나요?", "acceptedAnswer": {"@type": "Answer", "text": "이벤트 처리 시점에 개인 식별 필드가 전혀 없는 일별·채널별 요약 통계 테이블을 별도로 갱신해 두면 원본 없이도 연간 리포트 집계가 가능합니다."}}]}</script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="https://realstockdb.github.io/">RealStockDB Docs <span>Spec v1.2</span></a>
+      <nav class="topnav" aria-label="주요 문서 카테고리">
+      <a href="https://realstockdb.github.io/" class="">문서 홈</a>
+      <a href="https://realstockdb.github.io/realtime-stock-db-architecture.html" class="">실시간주식DB</a>
+      <a href="https://realstockdb.github.io/youtube-stock-db-pipeline.html" class="">유튜브주식DB</a>
+      <a href="https://realstockdb.github.io/realtime-db-webhook-spec.html" class="active">실시간DB</a>
+      <a href="https://realstockdb.github.io/stock-db-validation-standard.html" class="">주식DB</a>
+      <a href="https://realstockdb.github.io/stock-db-glossary.html">용어집</a>
+      <a href="https://realstockdb.github.io/stock-db-technical-faq.html">기술 FAQ</a>
+      </nav>
+    </div>
+  </header>
+  <main class="container">
+    <div class="breadcrumb">
+      <a href="https://realstockdb.github.io/">홈</a> &rsaquo;
+      <a href="https://realstockdb.github.io/realtime-db-webhook-spec.html">실시간DB 웹훅 · 연동</a> &rsaquo;
+      <span>실시간DB 데이터 보관 주기(TTL) 및 자동 파기 정책</span>
+    </div>
+
+    <article class="card">
+      <div class="article-head">
+        <span class="cat-pill">실시간DB 웹훅 · 연동</span>
+        <h1 class="doc-title">실시간DB 수명주기 관리: TTL 자동 만료 및 안전한 파기</h1>
+        <p class="lead">실시간DB 중계 파이프라인은 영구 저장소가 아니라 안전한 전달 통로입니다. 전송 완료된 개인정보는 최소 기간 내 자동 삭제(TTL)하고, 통계·감사 목적의 비식별 메타데이터만 분리 보관해야 합니다.</p>
+        <div class="doc-meta">문서 ID: <code>realtime-db-retention-ttl</code> · 최종 갱신: 2026-12-08 · 발행: RealStockDB Lab</div>
+      </div>
+
+      <h2>1. 핵심 기술 규격 요약</h2>
+      <table class="spec-table">
+        <thead>
+          <tr><th>규격 항목</th><th>권장 표준값</th><th>설계 근거 및 유의사항</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>전송 완료 원본 데이터</strong></td><td>최대 7일 내 자동 파기 (TTL)</td><td>대사 검증 완료 후 즉시 마스킹/삭제</td></tr>
+<tr><td><strong>DLQ 실패 큐 데이터</strong></td><td>14일 보관 후 자동 폐기</td><td>폐기 전 운영자 확인 로그 기록</td></tr>
+<tr><td><strong>비식별 통계 집계</strong></td><td>1년 보관 (개인식별자 완전 제거)</td><td>채널별 건수·지연시간 추이 분석용</td></tr>
+<tr><td><strong>동의 감사 로그</strong></td><td>법정 보유 기준에 따라 별도 분리</td><td>접근 권한 최소화 및 암호화 보관</td></tr>
+        </tbody>
+      </table>
+
+      <h2>2. 구현 스키마 및 표준 예시</h2>
+      <h3>데이터 계층별 수명주기 정책 (JSON)</h3>
+      <pre class="code-block"><code>{
+  &quot;lifecycle_policy&quot;: {
+    &quot;hot_payload_store&quot;: {&quot;ttl_days&quot;: 7, &quot;action&quot;: &quot;hard_delete&quot;},
+    &quot;dead_letter_queue&quot;: {&quot;ttl_days&quot;: 14, &quot;action&quot;: &quot;purge_with_audit&quot;},
+    &quot;aggregated_metrics&quot;: {&quot;ttl_days&quot;: 365, &quot;pii_present&quot;: false},
+    &quot;consent_audit_ledger&quot;: {&quot;encryption&quot;: &quot;AES-256-GCM&quot;, &quot;access&quot;: &quot;audit_role_only&quot;}
+  }
+}</code></pre>
+
+      <h2>3. 실무 적용 체크리스트</h2>
+      <ul class="checklist">
+        <li>수동 삭제 배치에 의존하지 않고 일별 파티션 테이블(Daily Partition)을 DROP 하는 방식을 쓰면 대용량 삭제 시 DB 부하 없이 즉시 파기됩니다.</li>
+<li>백업 스냅샷에도 민감 원본 데이터가 오래 남지 않도록 핫 페이로드 테이블은 단기 백업 주기를 별도로 분리합니다.</li>
+<li>자동 파기 작업이 실행될 때마다 &#x27;파기 일시 · 대상 파티션 · 삭제 건수&#x27;를 파기 증적 로그에 기록합니다.</li>
+      </ul>
+
+      <h2>4. 자주 묻는 기술 질문 (FAQ)</h2>
+      <div class="faq-item">
+          <div class="faq-q">Q. 소프트 삭제(deleted_at 표시) 대신 하드 삭제(Hard Delete)를 권장하는 이유는 무엇인가요?</div>
+          <p class="faq-a">개인정보 보호 원칙상 보유 기간이 만료된 데이터는 복구 불가능한 형태로 물리 삭제해야 침해 사고 시 노출 범위를 원천 축소할 수 있습니다.</p>
+        </div>
+<div class="faq-item">
+          <div class="faq-q">Q. 원본을 7일 만에 삭제하면 월간 리포트는 어떻게 만드나요?</div>
+          <p class="faq-a">이벤트 처리 시점에 개인 식별 필드가 전혀 없는 일별·채널별 요약 통계 테이블을 별도로 갱신해 두면 원본 없이도 연간 리포트 집계가 가능합니다.</p>
+        </div>
+    </article>
+
+    <section class="card">
+      <h2>연관 기술 문서</h2>
+      <div class="related-grid">
+        <a class="related-card" href="https://realstockdb.github.io/realtime-db-webhook-spec.html">
+          <strong>실시간DB 웹훅(Webhook) 저지연 연동 규격서</strong>
+          <span>실시간DB 웹훅 · 연동</span>
+        </a>
+<a class="related-card" href="https://realstockdb.github.io/realtime-db-error-code-catalog.html">
+          <strong>실시간DB API · 웹훅 상태 코드 및 오류 카탈로그</strong>
+          <span>실시간DB 웹훅 · 연동</span>
+        </a>
+<a class="related-card" href="https://realstockdb.github.io/realtime-db-monitoring-metrics.html">
+          <strong>실시간DB 파이프라인 모니터링 · 관측성(Observability) 지표</strong>
+          <span>실시간DB 웹훅 · 연동</span>
+        </a>
+<a class="related-card" href="https://realstockdb.github.io/realtime-stock-db-architecture.html">
+          <strong>실시간주식DB 아키텍처 표준 규격서</strong>
+          <span>실시간주식DB 아키텍처</span>
+        </a>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div><strong>RealStockDB Lab</strong> · 금융 인바운드 데이터 파이프라인 및 웹훅 규격 기술 문서</div>
+      <div>Last Updated: 2026-12-08 · <a href="https://realstockdb.github.io/sitemap.xml">Sitemap</a> · <a href="https://realstockdb.github.io/stock-db-glossary.html">Glossary</a></div>
+    </div>
+  </footer>
+</body>
+</html>

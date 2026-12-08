@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>실시간주식DB JSON 페이로드 표준 스키마 v1 | RealStockDB Docs</title>
+  <meta name="description" content="실시간주식DB 이벤트 송수신에 사용하는 JSON 필드명, 데이터 타입, 필수 여부 및 버전 관리 규칙을 정의합니다.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://realstockdb.github.io/realtime-stock-db-json-schema.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="RealStockDB Docs">
+  <meta property="og:title" content="실시간주식DB JSON 페이로드 표준 스키마 v1 | RealStockDB Docs">
+  <meta property="og:description" content="실시간주식DB 이벤트 송수신에 사용하는 JSON 필드명, 데이터 타입, 필수 여부 및 버전 관리 규칙을 정의합니다.">
+  <meta property="og:url" content="https://realstockdb.github.io/realtime-stock-db-json-schema.html">
+  <link rel="stylesheet" href="https://realstockdb.github.io/style.css">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "실시간주식DB 표준 JSON 페이로드 스키마(v1.2)", "description": "실시간주식DB 이벤트 송수신에 사용하는 JSON 필드명, 데이터 타입, 필수 여부 및 버전 관리 규칙을 정의합니다.", "datePublished": "2026-12-08", "dateModified": "2026-12-08", "author": {"@type": "Organization", "name": "RealStockDB Lab"}, "publisher": {"@type": "Organization", "name": "RealStockDB Lab"}, "mainEntityOfPage": "https://realstockdb.github.io/realtime-stock-db-json-schema.html"}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "RealStockDB Docs", "item": "https://realstockdb.github.io/"}, {"@type": "ListItem", "position": 2, "name": "실시간주식DB 아키텍처", "item": "https://realstockdb.github.io/realtime-stock-db-architecture.html"}, {"@type": "ListItem", "position": 3, "name": "실시간주식DB JSON 페이로드 표준 스키마 v1", "item": "https://realstockdb.github.io/realtime-stock-db-json-schema.html"}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "스키마 필드를 새로 추가할 때마다 버전을 올려야 하나요?", "acceptedAnswer": {"@type": "Answer", "text": "기존 필드의 타입이나 의미를 바꾸지 않고 선택 필드를 추가하는 경우 하위 호환이 유지되므로 minor 버전만 올리면 됩니다."}}, {"@type": "Question", "name": "날짜 필드를 Unix Timestamp 대신 ISO-8601 문자열로 쓰는 이유는 무엇인가요?", "acceptedAnswer": {"@type": "Answer", "text": "타임존(+09:00)을 명시적으로 포함할 수 있고 로그 가독성이 높아 한국·해외 서버 간 시차 버그를 예방할 수 있습니다."}}]}</script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="https://realstockdb.github.io/">RealStockDB Docs <span>Spec v1.2</span></a>
+      <nav class="topnav" aria-label="주요 문서 카테고리">
+      <a href="https://realstockdb.github.io/" class="">문서 홈</a>
+      <a href="https://realstockdb.github.io/realtime-stock-db-architecture.html" class="active">실시간주식DB</a>
+      <a href="https://realstockdb.github.io/youtube-stock-db-pipeline.html" class="">유튜브주식DB</a>
+      <a href="https://realstockdb.github.io/realtime-db-webhook-spec.html" class="">실시간DB</a>
+      <a href="https://realstockdb.github.io/stock-db-validation-standard.html" class="">주식DB</a>
+      <a href="https://realstockdb.github.io/stock-db-glossary.html">용어집</a>
+      <a href="https://realstockdb.github.io/stock-db-technical-faq.html">기술 FAQ</a>
+      </nav>
+    </div>
+  </header>
+  <main class="container">
+    <div class="breadcrumb">
+      <a href="https://realstockdb.github.io/">홈</a> &rsaquo;
+      <a href="https://realstockdb.github.io/realtime-stock-db-architecture.html">실시간주식DB 아키텍처</a> &rsaquo;
+      <span>실시간주식DB JSON 페이로드 표준 스키마 v1</span>
+    </div>
+
+    <article class="card">
+      <div class="article-head">
+        <span class="cat-pill">실시간주식DB 아키텍처</span>
+        <h1 class="doc-title">실시간주식DB 표준 JSON 페이로드 스키마(v1.2)</h1>
+        <p class="lead">송신 측과 수신 측 시스템이 서로 다른 언어로 개발되더라도 파싱 오류 없이 연동하려면, 필드 타입과 네이밍 규칙이 고정된 JSON Schema v1.2 규격을 준수해야 합니다.</p>
+        <div class="doc-meta">문서 ID: <code>realtime-stock-db-json-schema</code> · 최종 갱신: 2026-12-08 · 발행: RealStockDB Lab</div>
+      </div>
+
+      <h2>1. 핵심 기술 규격 요약</h2>
+      <table class="spec-table">
+        <thead>
+          <tr><th>규격 항목</th><th>권장 표준값</th><th>설계 근거 및 유의사항</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>네이밍 규칙</strong></td><td>snake_case 통일</td><td>camelCase 혼용 금지</td></tr>
+<tr><td><strong>스키마 버전 필드</strong></td><td>schema_version (string)</td><td>하위 호환 변경은 minor, 구조 변경은 major</td></tr>
+<tr><td><strong>Null 처리 정책</strong></td><td>선택 필드는 null 또는 생략</td><td>빈 문자열 대신 명시적 null 권장</td></tr>
+<tr><td><strong>최대 페이로드 크기</strong></td><td>16 KB 이하</td><td>불필요한 원본 HTML/쿠키 전체 덤프 금지</td></tr>
+        </tbody>
+      </table>
+
+      <h2>2. 구현 스키마 및 표준 예시</h2>
+      <h3>실시간주식DB 표준 이벤트 페이로드 예시</h3>
+      <pre class="code-block"><code>{
+  &quot;schema_version&quot;: &quot;1.2&quot;,
+  &quot;event_id&quot;: &quot;0193d4a8-19c2-7f01-a011-8c1209de3310&quot;,
+  &quot;event_type&quot;: &quot;stock_inbound.verified&quot;,
+  &quot;occurred_at&quot;: &quot;2026-12-08T10:02:14.320+09:00&quot;,
+  &quot;source&quot;: {
+    &quot;channel&quot;: &quot;youtube_organic&quot;,
+    &quot;campaign_id&quot;: &quot;yt_kr_market_2026q4&quot;,
+    &quot;landing_path&quot;: &quot;/specs/market-brief&quot;
+  },
+  &quot;payload&quot;: {
+    &quot;subject_hash&quot;: &quot;sha256:9f86d081884c7d659a2feaa0c55ad015&quot;,
+    &quot;interest_segment&quot;: &quot;kr_equity_briefing&quot;,
+    &quot;opt_in_verified&quot;: true,
+    &quot;consent_policy_ver&quot;: &quot;2026-11-v2&quot;
+  }
+}</code></pre>
+
+      <h2>3. 실무 적용 체크리스트</h2>
+      <ul class="checklist">
+        <li>수신 서버는 알지 못하는 신규 필드가 추가되더라도 파싱 실패를 내지 않도록 &#x27;Unknown Field Ignore&#x27; 정책으로 구현합니다.</li>
+<li>민감 식별값은 원본 평문 대신 정규화 후 해시(subject_hash)와 암호화 필드로 분리해 로그 유출 위험을 차단합니다.</li>
+<li>배열 타입 필드에는 최대 요소 개수 제한(예: tags 최대 10개)을 걸어 과도한 페이로드 확장을 방지합니다.</li>
+      </ul>
+
+      <h2>4. 자주 묻는 기술 질문 (FAQ)</h2>
+      <div class="faq-item">
+          <div class="faq-q">Q. 스키마 필드를 새로 추가할 때마다 버전을 올려야 하나요?</div>
+          <p class="faq-a">기존 필드의 타입이나 의미를 바꾸지 않고 선택 필드를 추가하는 경우 하위 호환이 유지되므로 minor 버전만 올리면 됩니다.</p>
+        </div>
+<div class="faq-item">
+          <div class="faq-q">Q. 날짜 필드를 Unix Timestamp 대신 ISO-8601 문자열로 쓰는 이유는 무엇인가요?</div>
+          <p class="faq-a">타임존(+09:00)을 명시적으로 포함할 수 있고 로그 가독성이 높아 한국·해외 서버 간 시차 버그를 예방할 수 있습니다.</p>
+        </div>
+    </article>
+
+    <section class="card">
+      <h2>연관 기술 문서</h2>
+      <div class="related-grid">
+        <a class="related-card" href="https://realstockdb.github.io/realtime-stock-db-architecture.html">
+          <strong>실시간주식DB 아키텍처 표준 규격서</strong>
+          <span>실시간주식DB 아키텍처</span>
+        </a>
+<a class="related-card" href="https://realstockdb.github.io/realtime-stock-db-retry-dlq.html">
+          <strong>실시간주식DB 지수 백오프 재시도 및 DLQ 복구 정책</strong>
+          <span>실시간주식DB 아키텍처</span>
+        </a>
+<a class="related-card" href="https://realstockdb.github.io/realtime-stock-db-timestamp-sync.html">
+          <strong>실시간주식DB 타임스탬프 정규화(KST · UTC) 규칙</strong>
+          <span>실시간주식DB 아키텍처</span>
+        </a>
+<a class="related-card" href="https://realstockdb.github.io/stock-db-validation-standard.html">
+          <strong>주식DB 무결성 검증 및 품질 보증 표준 규격</strong>
+          <span>주식DB 검증 · 컴플라이언스</span>
+        </a>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div><strong>RealStockDB Lab</strong> · 금융 인바운드 데이터 파이프라인 및 웹훅 규격 기술 문서</div>
+      <div>Last Updated: 2026-12-08 · <a href="https://realstockdb.github.io/sitemap.xml">Sitemap</a> · <a href="https://realstockdb.github.io/stock-db-glossary.html">Glossary</a></div>
+    </div>
+  </footer>
+</body>
+</html>

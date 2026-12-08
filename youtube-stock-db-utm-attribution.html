@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>유튜브주식DB UTM 파라미터 네이밍 및 어트리뷰션 규격 | RealStockDB Docs</title>
+  <meta name="description" content="유튜브 채널, 영상 포맷, 링크 위치별 유입 성과를 정확하게 집계하기 위한 UTM 파라미터 표준 규칙입니다.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://realstockdb.github.io/youtube-stock-db-utm-attribution.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="RealStockDB Docs">
+  <meta property="og:title" content="유튜브주식DB UTM 파라미터 네이밍 및 어트리뷰션 규격 | RealStockDB Docs">
+  <meta property="og:description" content="유튜브 채널, 영상 포맷, 링크 위치별 유입 성과를 정확하게 집계하기 위한 UTM 파라미터 표준 규칙입니다.">
+  <meta property="og:url" content="https://realstockdb.github.io/youtube-stock-db-utm-attribution.html">
+  <link rel="stylesheet" href="https://realstockdb.github.io/style.css">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "유튜브주식DB UTM 파라미터 표준 네이밍 컨벤션", "description": "유튜브 채널, 영상 포맷, 링크 위치별 유입 성과를 정확하게 집계하기 위한 UTM 파라미터 표준 규칙입니다.", "datePublished": "2026-12-08", "dateModified": "2026-12-08", "author": {"@type": "Organization", "name": "RealStockDB Lab"}, "publisher": {"@type": "Organization", "name": "RealStockDB Lab"}, "mainEntityOfPage": "https://realstockdb.github.io/youtube-stock-db-utm-attribution.html"}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "RealStockDB Docs", "item": "https://realstockdb.github.io/"}, {"@type": "ListItem", "position": 2, "name": "유튜브주식DB 파이프라인", "item": "https://realstockdb.github.io/youtube-stock-db-pipeline.html"}, {"@type": "ListItem", "position": 3, "name": "유튜브주식DB UTM 파라미터 네이밍 및 어트리뷰션 규격", "item": "https://realstockdb.github.io/youtube-stock-db-utm-attribution.html"}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "UTM 파라미터가 아예 없이 들어온 트래픽은 어떻게 기록하나요?", "acceptedAnswer": {"@type": "Answer", "text": "HTTP Referer에 youtube.com 또는 youtu.be가 감지되면 utm_source='youtube', utm_medium='referral_fallback'으로 자동 보정합니다."}}, {"@type": "Question", "name": "한글 캠페인명을 UTM에 넣어도 되나요?", "acceptedAnswer": {"@type": "Answer", "text": "URL 인코딩 시 길이가 3배 이상 길어지고 일부 앱에서 깨질 수 있으므로 영문 소문자와 숫자, 언더스코어만 사용하는 것이 표준입니다."}}]}</script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="https://realstockdb.github.io/">RealStockDB Docs <span>Spec v1.2</span></a>
+      <nav class="topnav" aria-label="주요 문서 카테고리">
+      <a href="https://realstockdb.github.io/" class="">문서 홈</a>
+      <a href="https://realstockdb.github.io/realtime-stock-db-architecture.html" class="">실시간주식DB</a>
+      <a href="https://realstockdb.github.io/youtube-stock-db-pipeline.html" class="active">유튜브주식DB</a>
+      <a href="https://realstockdb.github.io/realtime-db-webhook-spec.html" class="">실시간DB</a>
+      <a href="https://realstockdb.github.io/stock-db-validation-standard.html" class="">주식DB</a>
+      <a href="https://realstockdb.github.io/stock-db-glossary.html">용어집</a>
+      <a href="https://realstockdb.github.io/stock-db-technical-faq.html">기술 FAQ</a>
+      </nav>
+    </div>
+  </header>
+  <main class="container">
+    <div class="breadcrumb">
+      <a href="https://realstockdb.github.io/">홈</a> &rsaquo;
+      <a href="https://realstockdb.github.io/youtube-stock-db-pipeline.html">유튜브주식DB 파이프라인</a> &rsaquo;
+      <span>유튜브주식DB UTM 파라미터 네이밍 및 어트리뷰션 규격</span>
+    </div>
+
+    <article class="card">
+      <div class="article-head">
+        <span class="cat-pill">유튜브주식DB 파이프라인</span>
+        <h1 class="doc-title">유튜브주식DB UTM 파라미터 표준 네이밍 컨벤션</h1>
+        <p class="lead">유튜브주식DB 운영에서 파라미터 표기가 제각각(YouTube, yt, youtube_ads 등)이면 집계 단계에서 데이터가 파편화됩니다. 소문자·언더스코어 고정 규칙을 사전에 강제해야 합니다.</p>
+        <div class="doc-meta">문서 ID: <code>youtube-stock-db-utm-attribution</code> · 최종 갱신: 2026-12-08 · 발행: RealStockDB Lab</div>
+      </div>
+
+      <h2>1. 핵심 기술 규격 요약</h2>
+      <table class="spec-table">
+        <thead>
+          <tr><th>규격 항목</th><th>권장 표준값</th><th>설계 근거 및 유의사항</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>utm_source</strong></td><td>youtube (소문자 고정)</td><td>대소문자 혼용 금지</td></tr>
+<tr><td><strong>utm_medium</strong></td><td>organic_video / shorts / paid_video</td><td>유기적 유입과 광고 유입 명확 분리</td></tr>
+<tr><td><strong>utm_campaign</strong></td><td>{YYYYQ#}_{topic_slug}</td><td>예: 2026q4_dividend_guide</td></tr>
+<tr><td><strong>utm_content</strong></td><td>{placement}_{creative_id}</td><td>예: desc_top_v03, pin_cmt_v01</td></tr>
+        </tbody>
+      </table>
+
+      <h2>2. 구현 스키마 및 표준 예시</h2>
+      <h3>표준 링크 생성 및 서버 정규화 예시</h3>
+      <pre class="code-block"><code># 표준 인바운드 URL 예시
+https://example-landing.internal/report?utm_source=youtube&amp;utm_medium=organic_video&amp;utm_campaign=2026q4_dividend_guide&amp;utm_content=desc_top_v03
+
+# 서버 측 파라미터 화이트리스트 정규화
+allowed_mediums = {&quot;organic_video&quot;, &quot;shorts&quot;, &quot;live_stream&quot;, &quot;paid_video&quot;}
+normalized_medium = raw_medium.strip().lower()
+if normalized_medium not in allowed_mediums:
+    normalized_medium = &quot;unclassified&quot; </code></pre>
+
+      <h2>3. 실무 적용 체크리스트</h2>
+      <ul class="checklist">
+        <li>영상 설명란 상단(desc_top), 설명란 하단(desc_bottom), 고정 댓글(pin_cmt)을 utm_content로 구분하면 실제 전환 기여 위치가 명확해집니다.</li>
+<li>수집 서버는 들어온 UTM 문자열을 무조건 소문자화하고 공백·특수문자를 제거해 DB GROUP BY 분산을 방지합니다.</li>
+<li>파라미터 길이는 각 64자 이내로 제한하고, 개인정보를 식별할 수 있는 값은 URL 쿼리에 절대 포함하지 않습니다.</li>
+      </ul>
+
+      <h2>4. 자주 묻는 기술 질문 (FAQ)</h2>
+      <div class="faq-item">
+          <div class="faq-q">Q. UTM 파라미터가 아예 없이 들어온 트래픽은 어떻게 기록하나요?</div>
+          <p class="faq-a">HTTP Referer에 youtube.com 또는 youtu.be가 감지되면 utm_source=&#x27;youtube&#x27;, utm_medium=&#x27;referral_fallback&#x27;으로 자동 보정합니다.</p>
+        </div>
+<div class="faq-item">
+          <div class="faq-q">Q. 한글 캠페인명을 UTM에 넣어도 되나요?</div>
+          <p class="faq-a">URL 인코딩 시 길이가 3배 이상 길어지고 일부 앱에서 깨질 수 있으므로 영문 소문자와 숫자, 언더스코어만 사용하는 것이 표준입니다.</p>
+        </div>
+    </article>
+
+    <section class="card">
+      <h2>연관 기술 문서</h2>
+      <div class="related-grid">
+        <a class="related-card" href="https://realstockdb.github.io/youtube-stock-db-pipeline.html">
+          <strong>유튜브주식DB 유입 트래킹 및 수집 파이프라인 가이드</strong>
+          <span>유튜브주식DB 파이프라인</span>
+        </a>
+<a class="related-card" href="https://realstockdb.github.io/youtube-stock-db-bot-filtering.html">
+          <strong>유튜브주식DB 비정상 트래픽 · 봇 필터링 다층 방어</strong>
+          <span>유튜브주식DB 파이프라인</span>
+        </a>
+<a class="related-card" href="https://realstockdb.github.io/youtube-stock-db-topic-taxonomy.html">
+          <strong>유튜브주식DB 콘텐츠 토픽 분류(Taxonomy) 코드표</strong>
+          <span>유튜브주식DB 파이프라인</span>
+        </a>
+<a class="related-card" href="https://realstockdb.github.io/realtime-stock-db-architecture.html">
+          <strong>실시간주식DB 아키텍처 표준 규격서</strong>
+          <span>실시간주식DB 아키텍처</span>
+        </a>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div><strong>RealStockDB Lab</strong> · 금융 인바운드 데이터 파이프라인 및 웹훅 규격 기술 문서</div>
+      <div>Last Updated: 2026-12-08 · <a href="https://realstockdb.github.io/sitemap.xml">Sitemap</a> · <a href="https://realstockdb.github.io/stock-db-glossary.html">Glossary</a></div>
+    </div>
+  </footer>
+</body>
+</html>

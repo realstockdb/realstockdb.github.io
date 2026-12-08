@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>실시간DB API · 웹훅 상태 코드 및 오류 카탈로그 | RealStockDB Docs</title>
+  <meta name="description" content="연동 개발자가 오류 원인을 즉시 파악하고 자동 분기할 수 있는 표준 HTTP 상태 코드 및 애플리케이션 오류 코드 목록입니다.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://realstockdb.github.io/realtime-db-error-code-catalog.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="RealStockDB Docs">
+  <meta property="og:title" content="실시간DB API · 웹훅 상태 코드 및 오류 카탈로그 | RealStockDB Docs">
+  <meta property="og:description" content="연동 개발자가 오류 원인을 즉시 파악하고 자동 분기할 수 있는 표준 HTTP 상태 코드 및 애플리케이션 오류 코드 목록입니다.">
+  <meta property="og:url" content="https://realstockdb.github.io/realtime-db-error-code-catalog.html">
+  <link rel="stylesheet" href="https://realstockdb.github.io/style.css">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "실시간DB 표준 HTTP 상태 코드 및 오류 코드 사전", "description": "연동 개발자가 오류 원인을 즉시 파악하고 자동 분기할 수 있는 표준 HTTP 상태 코드 및 애플리케이션 오류 코드 목록입니다.", "datePublished": "2026-12-08", "dateModified": "2026-12-08", "author": {"@type": "Organization", "name": "RealStockDB Lab"}, "publisher": {"@type": "Organization", "name": "RealStockDB Lab"}, "mainEntityOfPage": "https://realstockdb.github.io/realtime-db-error-code-catalog.html"}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "RealStockDB Docs", "item": "https://realstockdb.github.io/"}, {"@type": "ListItem", "position": 2, "name": "실시간DB 웹훅 · 연동", "item": "https://realstockdb.github.io/realtime-db-webhook-spec.html"}, {"@type": "ListItem", "position": 3, "name": "실시간DB API · 웹훅 상태 코드 및 오류 카탈로그", "item": "https://realstockdb.github.io/realtime-db-error-code-catalog.html"}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "400 Bad Request와 422 Unprocessable Entity는 어떻게 구분해 쓰나요?", "acceptedAnswer": {"@type": "Answer", "text": "JSON 문법 자체가 깨져 파싱이 안 되면 400, JSON 문법은 정상이지만 필수 필드 누락이나 값 범위 위반이면 422를 반환합니다."}}, {"@type": "Question", "name": "일시적 DB 락(Lock) 타임아웃이 발생하면 어떤 상태 코드를 내려줘야 하나요?", "acceptedAnswer": {"@type": "Answer", "text": "클라이언트가 재시도할 수 있도록 503 Service Unavailable과 Retry-After 헤더를 반환하는 것이 표준입니다."}}]}</script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="https://realstockdb.github.io/">RealStockDB Docs <span>Spec v1.2</span></a>
+      <nav class="topnav" aria-label="주요 문서 카테고리">
+      <a href="https://realstockdb.github.io/" class="">문서 홈</a>
+      <a href="https://realstockdb.github.io/realtime-stock-db-architecture.html" class="">실시간주식DB</a>
+      <a href="https://realstockdb.github.io/youtube-stock-db-pipeline.html" class="">유튜브주식DB</a>
+      <a href="https://realstockdb.github.io/realtime-db-webhook-spec.html" class="active">실시간DB</a>
+      <a href="https://realstockdb.github.io/stock-db-validation-standard.html" class="">주식DB</a>
+      <a href="https://realstockdb.github.io/stock-db-glossary.html">용어집</a>
+      <a href="https://realstockdb.github.io/stock-db-technical-faq.html">기술 FAQ</a>
+      </nav>
+    </div>
+  </header>
+  <main class="container">
+    <div class="breadcrumb">
+      <a href="https://realstockdb.github.io/">홈</a> &rsaquo;
+      <a href="https://realstockdb.github.io/realtime-db-webhook-spec.html">실시간DB 웹훅 · 연동</a> &rsaquo;
+      <span>실시간DB API · 웹훅 상태 코드 및 오류 카탈로그</span>
+    </div>
+
+    <article class="card">
+      <div class="article-head">
+        <span class="cat-pill">실시간DB 웹훅 · 연동</span>
+        <h1 class="doc-title">실시간DB 표준 HTTP 상태 코드 및 오류 코드 사전</h1>
+        <p class="lead">실시간DB 연동 장애의 절반 이상은 모호한 500 오류 메시지에서 비롯됩니다. 기계가 자동 판별할 수 있는 고정 error_code와 사람이 읽을 수 있는 detail을 일관된 형식으로 반환해야 합니다.</p>
+        <div class="doc-meta">문서 ID: <code>realtime-db-error-code-catalog</code> · 최종 갱신: 2026-12-08 · 발행: RealStockDB Lab</div>
+      </div>
+
+      <h2>1. 핵심 기술 규격 요약</h2>
+      <table class="spec-table">
+        <thead>
+          <tr><th>규격 항목</th><th>권장 표준값</th><th>설계 근거 및 유의사항</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>200 / 202</strong></td><td>처리 완료 또는 비동기 접수 성공</td><td>정상 종결</td></tr>
+<tr><td><strong>400 / 422</strong></td><td>스키마 오류 또는 필수 동의 누락</td><td>재시도 금지, 요청 데이터 수정 필요</td></tr>
+<tr><td><strong>401 / 403</strong></td><td>HMAC 서명 불일치 또는 타임스탬프 만료</td><td>시크릿 키 및 서버 시각 점검</td></tr>
+<tr><td><strong>429 / 503</strong></td><td>호출 상한 초과 또는 일시적 과부하</td><td>지수 백오프 기반 자동 재시도 대상</td></tr>
+        </tbody>
+      </table>
+
+      <h2>2. 구현 스키마 및 표준 예시</h2>
+      <h3>표준 오류 응답 객체 (RFC 7807 호환)</h3>
+      <pre class="code-block"><code>{
+  &quot;error_code&quot;: &quot;RSDB_ERR_CONSENT_MISSING&quot;,
+  &quot;http_status&quot;: 422,
+  &quot;title&quot;: &quot;Required consent flag is missing or false&quot;,
+  &quot;detail&quot;: &quot;Field &#x27;payload.opt_in_verified&#x27; must be boolean true.&quot;,
+  &quot;event_id&quot;: &quot;0193d4b1-4420-7e11-8a90-12c9f440e711&quot;,
+  &quot;retryable&quot;: false
+}</code></pre>
+
+      <h2>3. 실무 적용 체크리스트</h2>
+      <ul class="checklist">
+        <li>응답 본문에 retryable(boolean) 필드를 명시하면 수신·발송 클라이언트가 상태 코드 해석 착오 없이 재시도 여부를 결정할 수 있습니다.</li>
+<li>내부 스택 트레이스, SQL 문장, 서버 파일 경로 같은 민감한 디버그 정보는 외부 API 오류 응답에 절대 포함하지 않습니다.</li>
+<li>모든 오류 응답에는 추적용 event_id 또는 trace_id를 포함해 고객사·운영팀 간 장애 소통 시간을 단축합니다.</li>
+      </ul>
+
+      <h2>4. 자주 묻는 기술 질문 (FAQ)</h2>
+      <div class="faq-item">
+          <div class="faq-q">Q. 400 Bad Request와 422 Unprocessable Entity는 어떻게 구분해 쓰나요?</div>
+          <p class="faq-a">JSON 문법 자체가 깨져 파싱이 안 되면 400, JSON 문법은 정상이지만 필수 필드 누락이나 값 범위 위반이면 422를 반환합니다.</p>
+        </div>
+<div class="faq-item">
+          <div class="faq-q">Q. 일시적 DB 락(Lock) 타임아웃이 발생하면 어떤 상태 코드를 내려줘야 하나요?</div>
+          <p class="faq-a">클라이언트가 재시도할 수 있도록 503 Service Unavailable과 Retry-After 헤더를 반환하는 것이 표준입니다.</p>
+        </div>
+    </article>
+
+    <section class="card">
+      <h2>연관 기술 문서</h2>
+      <div class="related-grid">
+        <a class="related-card" href="https://realstockdb.github.io/realtime-db-webhook-spec.html">
+          <strong>실시간DB 웹훅(Webhook) 저지연 연동 규격서</strong>
+          <span>실시간DB 웹훅 · 연동</span>
+        </a>
+<a class="related-card" href="https://realstockdb.github.io/realtime-db-normalization-hashing.html">
+          <strong>실시간DB 필드 정규화 및 개인정보 해싱 규격</strong>
+          <span>실시간DB 웹훅 · 연동</span>
+        </a>
+<a class="related-card" href="https://realstockdb.github.io/realtime-db-crm-rest-integration.html">
+          <strong>실시간DB 사내 CRM · ERP REST API 연동 가이드</strong>
+          <span>실시간DB 웹훅 · 연동</span>
+        </a>
+<a class="related-card" href="https://realstockdb.github.io/youtube-stock-db-pipeline.html">
+          <strong>유튜브주식DB 유입 트래킹 및 수집 파이프라인 가이드</strong>
+          <span>유튜브주식DB 파이프라인</span>
+        </a>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div><strong>RealStockDB Lab</strong> · 금융 인바운드 데이터 파이프라인 및 웹훅 규격 기술 문서</div>
+      <div>Last Updated: 2026-12-08 · <a href="https://realstockdb.github.io/sitemap.xml">Sitemap</a> · <a href="https://realstockdb.github.io/stock-db-glossary.html">Glossary</a></div>
+    </div>
+  </footer>
+</body>
+</html>

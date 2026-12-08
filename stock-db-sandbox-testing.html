@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>주식DB 스테이징 · 샌드박스(Sandbox) 연동 테스트 가이드 | RealStockDB Docs</title>
+  <meta name="description" content="실제 운영 DB를 오염시키지 않고 웹훅 서명, 중복 처리, 장애 재시도를 사전 검증하는 샌드박스 테스트 규격입니다.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://realstockdb.github.io/stock-db-sandbox-testing.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="RealStockDB Docs">
+  <meta property="og:title" content="주식DB 스테이징 · 샌드박스(Sandbox) 연동 테스트 가이드 | RealStockDB Docs">
+  <meta property="og:description" content="실제 운영 DB를 오염시키지 않고 웹훅 서명, 중복 처리, 장애 재시도를 사전 검증하는 샌드박스 테스트 규격입니다.">
+  <meta property="og:url" content="https://realstockdb.github.io/stock-db-sandbox-testing.html">
+  <link rel="stylesheet" href="https://realstockdb.github.io/style.css">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "주식DB 프로덕션 배포 전 샌드박스 테스트 체크리스트", "description": "실제 운영 DB를 오염시키지 않고 웹훅 서명, 중복 처리, 장애 재시도를 사전 검증하는 샌드박스 테스트 규격입니다.", "datePublished": "2026-12-08", "dateModified": "2026-12-08", "author": {"@type": "Organization", "name": "RealStockDB Lab"}, "publisher": {"@type": "Organization", "name": "RealStockDB Lab"}, "mainEntityOfPage": "https://realstockdb.github.io/stock-db-sandbox-testing.html"}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "RealStockDB Docs", "item": "https://realstockdb.github.io/"}, {"@type": "ListItem", "position": 2, "name": "주식DB 검증 · 컴플라이언스", "item": "https://realstockdb.github.io/stock-db-validation-standard.html"}, {"@type": "ListItem", "position": 3, "name": "주식DB 스테이징 · 샌드박스(Sandbox) 연동 테스트 가이드", "item": "https://realstockdb.github.io/stock-db-sandbox-testing.html"}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "실제 운영 데이터를 일부 복사해 스테이징 테스트에 쓰면 안 되나요?", "acceptedAnswer": {"@type": "Answer", "text": "개인정보 보호 및 격리 원칙 위반이므로 절대 금지하며, 스키마 규격에 맞춰 자동 생성한 합성 더미 데이터만 사용해야 합니다."}}, {"@type": "Question", "name": "배포 직후 운영 환경에서 헬스체크 이벤트 1건을 보내도 되나요?", "acceptedAnswer": {"@type": "Answer", "text": "event_type='system.ping' 전용 헬스체크 이벤트를 정의해 수신 서버가 DB 적재 없이 200 OK만 응답하도록 구성하면 운영 데이터 오염 없이 연결을 확인할 수 있습니다."}}]}</script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="https://realstockdb.github.io/">RealStockDB Docs <span>Spec v1.2</span></a>
+      <nav class="topnav" aria-label="주요 문서 카테고리">
+      <a href="https://realstockdb.github.io/" class="">문서 홈</a>
+      <a href="https://realstockdb.github.io/realtime-stock-db-architecture.html" class="">실시간주식DB</a>
+      <a href="https://realstockdb.github.io/youtube-stock-db-pipeline.html" class="">유튜브주식DB</a>
+      <a href="https://realstockdb.github.io/realtime-db-webhook-spec.html" class="">실시간DB</a>
+      <a href="https://realstockdb.github.io/stock-db-validation-standard.html" class="active">주식DB</a>
+      <a href="https://realstockdb.github.io/stock-db-glossary.html">용어집</a>
+      <a href="https://realstockdb.github.io/stock-db-technical-faq.html">기술 FAQ</a>
+      </nav>
+    </div>
+  </header>
+  <main class="container">
+    <div class="breadcrumb">
+      <a href="https://realstockdb.github.io/">홈</a> &rsaquo;
+      <a href="https://realstockdb.github.io/stock-db-validation-standard.html">주식DB 검증 · 컴플라이언스</a> &rsaquo;
+      <span>주식DB 스테이징 · 샌드박스(Sandbox) 연동 테스트 가이드</span>
+    </div>
+
+    <article class="card">
+      <div class="article-head">
+        <span class="cat-pill">주식DB 검증 · 컴플라이언스</span>
+        <h1 class="doc-title">주식DB 프로덕션 배포 전 샌드박스 테스트 체크리스트</h1>
+        <p class="lead">주식DB 파이프라인 변경 사항을 검증 없이 운영(Production)에 반영하면 데이터 유실이나 스키마 불일치 장애로 이어집니다. 격리된 샌드박스 환경에서 5가지 핵심 시나리오를 통과해야 배포를 승인합니다.</p>
+        <div class="doc-meta">문서 ID: <code>stock-db-sandbox-testing</code> · 최종 갱신: 2026-12-08 · 발행: RealStockDB Lab</div>
+      </div>
+
+      <h2>1. 핵심 기술 규격 요약</h2>
+      <table class="spec-table">
+        <thead>
+          <tr><th>규격 항목</th><th>권장 표준값</th><th>설계 근거 및 유의사항</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>환경 격리 헤더</strong></td><td>X-RSDB-Env: sandbox</td><td>운영 엔드포인트와 키·도메인 완전 분리</td></tr>
+<tr><td><strong>더미 데이터 규칙</strong></td><td>가상 식별자 및 합성 페이로드만 사용</td><td>실제 개인정보를 스테이징에 복사 금지</td></tr>
+<tr><td><strong>장애 주입 테스트</strong></td><td>수신 측 강제 503 · 6초 지연 응답</td><td>지수 백오프 및 DLQ 이동 정상 확인</td></tr>
+<tr><td><strong>부하 테스트 목표</strong></td><td>평시 QPS 5배 수준 10분 지속</td><td>P95 1.5초 이내 유지 및 메모리 누수 0</td></tr>
+        </tbody>
+      </table>
+
+      <h2>2. 구현 스키마 및 표준 예시</h2>
+      <h3>샌드박스 웹훅 로컬 검증용 curl 명령 예시</h3>
+      <pre class="code-block"><code>curl -X POST https://sandbox-receiver.example.internal/webhooks/realstockdb \
+  -H &quot;Content-Type: application/json&quot; \
+  -H &quot;X-RSDB-Env: sandbox&quot; \
+  -H &quot;X-RSDB-Timestamp: 1765156934&quot; \
+  -H &quot;X-RSDB-Event-Id: 0193d4ff-0000-7000-8000-000000000001&quot; \
+  -H &quot;X-RSDB-Signature: v1=sandbox_computed_hmac_hex&quot; \
+  -d &#x27;{&quot;schema_version&quot;:&quot;1.2&quot;,&quot;event_type&quot;:&quot;stock_inbound.test&quot;,&quot;payload&quot;:{&quot;opt_in_verified&quot;:true}}&#x27;</code></pre>
+
+      <h2>3. 실무 적용 체크리스트</h2>
+      <ul class="checklist">
+        <li>운영 시크릿 키와 샌드박스 시크릿 키는 반드시 다르게 발급해 테스트 스크립트가 운영 서버로 잘못 전송되더라도 서명 단계에서 401로 차단되게 설계합니다.</li>
+<li>동일한 X-RSDB-Event-Id로 2회 연속 요청을 보내 수신 DB에 1건만 적재되고 두 번째 응답이 200 OK로 내려오는지 멱등성을 필수 확인합니다.</li>
+<li>잘못된 서명 헤더와 10분 전 타임스탬프를 보냈을 때 수신 서버가 정확히 401 Unauthorized로 거절하는지 네거티브 테스트를 포함합니다.</li>
+      </ul>
+
+      <h2>4. 자주 묻는 기술 질문 (FAQ)</h2>
+      <div class="faq-item">
+          <div class="faq-q">Q. 실제 운영 데이터를 일부 복사해 스테이징 테스트에 쓰면 안 되나요?</div>
+          <p class="faq-a">개인정보 보호 및 격리 원칙 위반이므로 절대 금지하며, 스키마 규격에 맞춰 자동 생성한 합성 더미 데이터만 사용해야 합니다.</p>
+        </div>
+<div class="faq-item">
+          <div class="faq-q">Q. 배포 직후 운영 환경에서 헬스체크 이벤트 1건을 보내도 되나요?</div>
+          <p class="faq-a">event_type=&#x27;system.ping&#x27; 전용 헬스체크 이벤트를 정의해 수신 서버가 DB 적재 없이 200 OK만 응답하도록 구성하면 운영 데이터 오염 없이 연결을 확인할 수 있습니다.</p>
+        </div>
+    </article>
+
+    <section class="card">
+      <h2>연관 기술 문서</h2>
+      <div class="related-grid">
+        <a class="related-card" href="https://realstockdb.github.io/stock-db-validation-standard.html">
+          <strong>주식DB 무결성 검증 및 품질 보증 표준 규격</strong>
+          <span>주식DB 검증 · 컴플라이언스</span>
+        </a>
+<a class="related-card" href="https://realstockdb.github.io/stock-db-quality-scoring.html">
+          <strong>주식DB 데이터 품질 점수(Quality Scoring) 산정 모델</strong>
+          <span>주식DB 검증 · 컴플라이언스</span>
+        </a>
+<a class="related-card" href="https://realstockdb.github.io/stock-db-glossary.html">
+          <strong>RealStockDB 기술 용어집(Glossary) — 실시간주식DB · 웹훅</strong>
+          <span>주식DB 검증 · 컴플라이언스</span>
+        </a>
+<a class="related-card" href="https://realstockdb.github.io/realtime-db-webhook-spec.html">
+          <strong>실시간DB 웹훅(Webhook) 저지연 연동 규격서</strong>
+          <span>실시간DB 웹훅 · 연동</span>
+        </a>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div><strong>RealStockDB Lab</strong> · 금융 인바운드 데이터 파이프라인 및 웹훅 규격 기술 문서</div>
+      <div>Last Updated: 2026-12-08 · <a href="https://realstockdb.github.io/sitemap.xml">Sitemap</a> · <a href="https://realstockdb.github.io/stock-db-glossary.html">Glossary</a></div>
+    </div>
+  </footer>
+</body>
+</html>

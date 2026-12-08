@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>유튜브주식DB 유입 트래킹 및 수집 파이프라인 가이드 | RealStockDB Docs</title>
+  <meta name="description" content="유튜브 영상·쇼츠·설명란 링크에서 유입된 주식 정보 관심 트래픽을 표준 유튜브주식DB 스키마로 매핑하는 설계 가이드입니다.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://realstockdb.github.io/youtube-stock-db-pipeline.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="RealStockDB Docs">
+  <meta property="og:title" content="유튜브주식DB 유입 트래킹 및 수집 파이프라인 가이드 | RealStockDB Docs">
+  <meta property="og:description" content="유튜브 영상·쇼츠·설명란 링크에서 유입된 주식 정보 관심 트래픽을 표준 유튜브주식DB 스키마로 매핑하는 설계 가이드입니다.">
+  <meta property="og:url" content="https://realstockdb.github.io/youtube-stock-db-pipeline.html">
+  <link rel="stylesheet" href="https://realstockdb.github.io/style.css">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "유튜브주식DB 인바운드 유입 구조와 데이터 정규화 표준", "description": "유튜브 영상·쇼츠·설명란 링크에서 유입된 주식 정보 관심 트래픽을 표준 유튜브주식DB 스키마로 매핑하는 설계 가이드입니다.", "datePublished": "2026-12-08", "dateModified": "2026-12-08", "author": {"@type": "Organization", "name": "RealStockDB Lab"}, "publisher": {"@type": "Organization", "name": "RealStockDB Lab"}, "mainEntityOfPage": "https://realstockdb.github.io/youtube-stock-db-pipeline.html"}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "RealStockDB Docs", "item": "https://realstockdb.github.io/"}, {"@type": "ListItem", "position": 2, "name": "유튜브주식DB 파이프라인", "item": "https://realstockdb.github.io/youtube-stock-db-pipeline.html"}, {"@type": "ListItem", "position": 3, "name": "유튜브주식DB 유입 트래킹 및 수집 파이프라인 가이드", "item": "https://realstockdb.github.io/youtube-stock-db-pipeline.html"}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "유튜브 인앱 브라우저에서 파라미터가 유실되는 주된 원인은 무엇인가요?", "acceptedAnswer": {"@type": "Answer", "text": "중간 단축 URL 리다이렉트 과정에서 쿼리스트링이 제거되거나, 페이지 이동 시 클라이언트 코드가 UTM을 저장하지 않을 때 발생합니다."}}, {"@type": "Question", "name": "쇼츠(Shorts) 유입과 롱폼(Long-form) 유입을 스키마 단계에서 분리해야 하나요?", "acceptedAnswer": {"@type": "Answer", "text": "두 포맷은 평균 체류 시간과 정보 탐색 깊이가 크게 다르므로 video_format 필드로 구분해야 품질 분석과 라우팅 우선순위를 정확히 설계할 수 있습니다."}}]}</script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="https://realstockdb.github.io/">RealStockDB Docs <span>Spec v1.2</span></a>
+      <nav class="topnav" aria-label="주요 문서 카테고리">
+      <a href="https://realstockdb.github.io/" class="">문서 홈</a>
+      <a href="https://realstockdb.github.io/realtime-stock-db-architecture.html" class="">실시간주식DB</a>
+      <a href="https://realstockdb.github.io/youtube-stock-db-pipeline.html" class="active">유튜브주식DB</a>
+      <a href="https://realstockdb.github.io/realtime-db-webhook-spec.html" class="">실시간DB</a>
+      <a href="https://realstockdb.github.io/stock-db-validation-standard.html" class="">주식DB</a>
+      <a href="https://realstockdb.github.io/stock-db-glossary.html">용어집</a>
+      <a href="https://realstockdb.github.io/stock-db-technical-faq.html">기술 FAQ</a>
+      </nav>
+    </div>
+  </header>
+  <main class="container">
+    <div class="breadcrumb">
+      <a href="https://realstockdb.github.io/">홈</a> &rsaquo;
+      <a href="https://realstockdb.github.io/youtube-stock-db-pipeline.html">유튜브주식DB 파이프라인</a> &rsaquo;
+      <span>유튜브주식DB 유입 트래킹 및 수집 파이프라인 가이드</span>
+    </div>
+
+    <article class="card">
+      <div class="article-head">
+        <span class="cat-pill">유튜브주식DB 파이프라인</span>
+        <h1 class="doc-title">유튜브주식DB 인바운드 유입 구조와 데이터 정규화 표준</h1>
+        <p class="lead">유튜브주식DB 파이프라인은 영상 시청자가 설명란·고정 댓글·채널 링크를 통해 랜딩 페이지로 이동한 뒤 자발적으로 정보를 요청할 때, 어떤 영상 주제와 포맷에서 유입되었는지 유실 없이 구조화하는 것이 핵심입니다.</p>
+        <div class="doc-meta">문서 ID: <code>youtube-stock-db-pipeline</code> · 최종 갱신: 2026-12-08 · 발행: RealStockDB Lab</div>
+      </div>
+
+      <h2>1. 핵심 기술 규격 요약</h2>
+      <table class="spec-table">
+        <thead>
+          <tr><th>규격 항목</th><th>권장 표준값</th><th>설계 근거 및 유의사항</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>유입 식별 기준</strong></td><td>UTM 5종 + video_ref 파라미터</td><td>인앱 브라우저 리퍼러 누락 보완</td></tr>
+<tr><td><strong>세션 유지 방식</strong></td><td>First-Party SessionStorage</td><td>서드파티 쿠키 차단 환경 대응</td></tr>
+<tr><td><strong>포맷 분류 체계</strong></td><td>long_form / shorts / live / community</td><td>영상 유형별 응답 속도·전환 분석</td></tr>
+<tr><td><strong>옵트인 검증 단계</strong></td><td>명시적 체크박스 + 타임스탬프</td><td>사전 체크 금지, 능동 동의만 허용</td></tr>
+        </tbody>
+      </table>
+
+      <h2>2. 구현 스키마 및 표준 예시</h2>
+      <h3>유튜브주식DB 표준 어트리뷰션 객체 (JSON)</h3>
+      <pre class="code-block"><code>{
+  &quot;youtube_context&quot;: {
+    &quot;video_format&quot;: &quot;long_form&quot;,
+    &quot;content_cluster&quot;: &quot;kr_semiconductor_earnings&quot;,
+    &quot;placement&quot;: &quot;pinned_comment&quot;,
+    &quot;utm_source&quot;: &quot;youtube&quot;,
+    &quot;utm_medium&quot;: &quot;organic_video&quot;,
+    &quot;utm_campaign&quot;: &quot;2026q4_sector_brief&quot;,
+    &quot;utm_content&quot;: &quot;vid_kr_042&quot;
+  },
+  &quot;landing_session&quot;: {
+    &quot;entry_path&quot;: &quot;/briefing/sector-report&quot;,
+    &quot;device_type&quot;: &quot;mobile_inapp&quot;,
+    &quot;dwell_seconds&quot;: 64
+  }
+}</code></pre>
+
+      <h2>3. 실무 적용 체크리스트</h2>
+      <ul class="checklist">
+        <li>유튜브 모바일 앱의 인앱 브라우저(WebView)는 HTTP Referer 헤더가 비어 있는 경우가 많으므로 URL 쿼리 파라미터로 유입 출처를 명시적으로 전달합니다.</li>
+<li>사용자가 랜딩 페이지 내에서 다른 상세 페이지로 이동해도 최초 UTM 값이 사라지지 않도록 세션 스토리지에 First-Touch 속성을 보존합니다.</li>
+<li>단순 클릭 수가 아니라 체류 시간(dwell_seconds)과 스크롤 도달률을 함께 기록해 저품질 오클릭 트래픽을 분리 집계합니다.</li>
+      </ul>
+
+      <h2>4. 자주 묻는 기술 질문 (FAQ)</h2>
+      <div class="faq-item">
+          <div class="faq-q">Q. 유튜브 인앱 브라우저에서 파라미터가 유실되는 주된 원인은 무엇인가요?</div>
+          <p class="faq-a">중간 단축 URL 리다이렉트 과정에서 쿼리스트링이 제거되거나, 페이지 이동 시 클라이언트 코드가 UTM을 저장하지 않을 때 발생합니다.</p>
+        </div>
+<div class="faq-item">
+          <div class="faq-q">Q. 쇼츠(Shorts) 유입과 롱폼(Long-form) 유입을 스키마 단계에서 분리해야 하나요?</div>
+          <p class="faq-a">두 포맷은 평균 체류 시간과 정보 탐색 깊이가 크게 다르므로 video_format 필드로 구분해야 품질 분석과 라우팅 우선순위를 정확히 설계할 수 있습니다.</p>
+        </div>
+    </article>
+
+    <section class="card">
+      <h2>연관 기술 문서</h2>
+      <div class="related-grid">
+        <a class="related-card" href="https://realstockdb.github.io/youtube-stock-db-session-mapping.html">
+          <strong>유튜브주식DB 세션-이벤트 매핑 및 퍼널 추적 설계</strong>
+          <span>유튜브주식DB 파이프라인</span>
+        </a>
+<a class="related-card" href="https://realstockdb.github.io/youtube-stock-db-bot-filtering.html">
+          <strong>유튜브주식DB 비정상 트래픽 · 봇 필터링 다층 방어</strong>
+          <span>유튜브주식DB 파이프라인</span>
+        </a>
+<a class="related-card" href="https://realstockdb.github.io/stock-db-validation-standard.html">
+          <strong>주식DB 무결성 검증 및 품질 보증 표준 규격</strong>
+          <span>주식DB 검증 · 컴플라이언스</span>
+        </a>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div><strong>RealStockDB Lab</strong> · 금융 인바운드 데이터 파이프라인 및 웹훅 규격 기술 문서</div>
+      <div>Last Updated: 2026-12-08 · <a href="https://realstockdb.github.io/sitemap.xml">Sitemap</a> · <a href="https://realstockdb.github.io/stock-db-glossary.html">Glossary</a></div>
+    </div>
+  </footer>
+</body>
+</html>

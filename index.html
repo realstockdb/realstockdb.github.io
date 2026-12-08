@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RealStockDB Docs — 실시간주식DB · 유튜브주식DB · 실시간DB · 주식DB 기술 규격서</title>
+  <meta name="description" content="실시간주식DB, 유튜브주식DB, 실시간DB 웹훅 연동, 주식DB 무결성 검증 및 PIPA 수신동의 증적 설계를 다루는 30종 공식 기술 문서 허브입니다.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://realstockdb.github.io/">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="RealStockDB Docs">
+  <meta property="og:title" content="RealStockDB Docs — 실시간주식DB · 유튜브주식DB · 실시간DB · 주식DB 기술 규격서">
+  <meta property="og:description" content="실시간주식DB, 유튜브주식DB, 실시간DB 웹훅 연동, 주식DB 무결성 검증 및 PIPA 수신동의 증적 설계를 다루는 30종 공식 기술 문서 허브입니다.">
+  <meta property="og:url" content="https://realstockdb.github.io/">
+  <link rel="stylesheet" href="https://realstockdb.github.io/style.css">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "name": "RealStockDB Docs", "url": "https://realstockdb.github.io/", "description": "실시간주식DB, 유튜브주식DB, 실시간DB 웹훅 연동, 주식DB 무결성 검증 및 PIPA 수신동의 증적 설계를 다루는 30종 공식 기술 문서 허브입니다.", "publisher": {"@type": "Organization", "name": "RealStockDB Lab"}}</script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="https://realstockdb.github.io/">RealStockDB Docs <span>Spec v1.2</span></a>
+      <nav class="topnav" aria-label="주요 문서 카테고리">
+      <a href="https://realstockdb.github.io/" class="active">문서 홈</a>
+      <a href="https://realstockdb.github.io/realtime-stock-db-architecture.html" class="">실시간주식DB</a>
+      <a href="https://realstockdb.github.io/youtube-stock-db-pipeline.html" class="">유튜브주식DB</a>
+      <a href="https://realstockdb.github.io/realtime-db-webhook-spec.html" class="">실시간DB</a>
+      <a href="https://realstockdb.github.io/stock-db-validation-standard.html" class="">주식DB</a>
+      <a href="https://realstockdb.github.io/stock-db-glossary.html">용어집</a>
+      <a href="https://realstockdb.github.io/stock-db-technical-faq.html">기술 FAQ</a>
+      </nav>
+    </div>
+  </header>
+  <main class="container">
+    <section class="hero">
+      <h1>RealStockDB 기술 문서 허브</h1>
+      <p>실시간주식DB 수집 아키텍처, 유튜브주식DB 유입 어트리뷰션, 실시간DB 저지연 웹훅(Webhook) 규격, 주식DB 무결성 검증 및 개인정보보호(PIPA) 동의 증적 표준을 한곳에 정리한 개발자·운영자용 스펙 문서입니다.</p>
+      <div class="meta-bar">
+        <span class="badge">Schema v1.2</span>
+        <span class="badge">총 30개 기술 규격 문서</span>
+        <span class="badge">기준일 2026-12-08</span>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>핵심 4대 문서 클러스터 바로가기</h2>
+      <table class="spec-table">
+        <thead>
+          <tr><th>클러스터</th><th>대표 기둥 문서</th><th>핵심 커버리지</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>실시간주식DB</strong></td><td><a href="https://realstockdb.github.io/realtime-stock-db-architecture.html">아키텍처 표준 규격서</a></td><td>P95 1.5초 SLA, JSON 스키마, HMAC 서명, DLQ 재시도, Rate Limit</td></tr>
+          <tr><td><strong>유튜브주식DB</strong></td><td><a href="https://realstockdb.github.io/youtube-stock-db-pipeline.html">유입 파이프라인 가이드</a></td><td>UTM 네이밍, 옵트인 폼 스키마, 모바일 WebView, 봇 필터링, 토픽 코드</td></tr>
+          <tr><td><strong>실시간DB</strong></td><td><a href="https://realstockdb.github.io/realtime-db-webhook-spec.html">웹훅 저지연 연동 규격</a></td><td>Idempotency-Key, 정규화·해싱, CRM 어댑터, 오류 사전, TTL 자동 파기</td></tr>
+          <tr><td><strong>주식DB</strong></td><td><a href="https://realstockdb.github.io/stock-db-validation-standard.html">4단계 무결성 검증 표준</a></td><td>PIPA 동의 증적, 24h/7d/30d 중복 윈도우, 품질 점수, 샌드박스 테스트</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <div class="grid-2">
+      <section class="cluster-box">
+      <h3><a href="https://realstockdb.github.io/realtime-stock-db-architecture.html">실시간주식DB 아키텍처</a></h3>
+      <p>실시간주식DB 수집 파이프라인, 저지연 전송 SLA, 페이로드 규격 및 장애 복구 설계 표준</p>
+      <ul class="doc-links">
+        <li><a href="https://realstockdb.github.io/realtime-stock-db-architecture.html">실시간주식DB 아키텍처 표준 규격서 [핵심 규격]</a></li><li><a href="https://realstockdb.github.io/realtime-stock-db-latency-sla.html">실시간주식DB 지연시간(Latency) SLA 측정 기준</a></li><li><a href="https://realstockdb.github.io/realtime-stock-db-json-schema.html">실시간주식DB JSON 페이로드 표준 스키마 v1</a></li><li><a href="https://realstockdb.github.io/realtime-stock-db-hmac-security.html">실시간주식DB TLS · HMAC-SHA256 웹훅 서명 보안</a></li><li><a href="https://realstockdb.github.io/realtime-stock-db-retry-dlq.html">실시간주식DB 지수 백오프 재시도 및 DLQ 복구 정책</a></li><li><a href="https://realstockdb.github.io/realtime-stock-db-timestamp-sync.html">실시간주식DB 타임스탬프 정규화(KST · UTC) 규칙</a></li><li><a href="https://realstockdb.github.io/realtime-stock-db-rate-limiting.html">실시간주식DB 트래픽 버스트 제어 및 Rate Limiting</a></li><li><a href="https://realstockdb.github.io/realtime-stock-db-export-formats.html">실시간주식DB 배치 내보내기(JSONL · CSV · API) 규격</a></li>
+      </ul>
+    </section><section class="cluster-box">
+      <h3><a href="https://realstockdb.github.io/youtube-stock-db-pipeline.html">유튜브주식DB 파이프라인</a></h3>
+      <p>유튜브주식DB 유입 어트리뷰션, UTM 매핑, 랜딩 폼 옵트인 스키마 및 봇 필터링 기준</p>
+      <ul class="doc-links">
+        <li><a href="https://realstockdb.github.io/youtube-stock-db-pipeline.html">유튜브주식DB 유입 트래킹 및 수집 파이프라인 가이드 [핵심 규격]</a></li><li><a href="https://realstockdb.github.io/youtube-stock-db-utm-attribution.html">유튜브주식DB UTM 파라미터 네이밍 및 어트리뷰션 규격</a></li><li><a href="https://realstockdb.github.io/youtube-stock-db-optin-form-schema.html">유튜브주식DB 랜딩 폼 옵트인 입력 스키마 설계</a></li><li><a href="https://realstockdb.github.io/youtube-stock-db-mobile-webview.html">유튜브주식DB 모바일 WebView · 데스크톱 세션 로깅</a></li><li><a href="https://realstockdb.github.io/youtube-stock-db-session-mapping.html">유튜브주식DB 세션-이벤트 매핑 및 퍼널 추적 설계</a></li><li><a href="https://realstockdb.github.io/youtube-stock-db-bot-filtering.html">유튜브주식DB 비정상 트래픽 · 봇 필터링 다층 방어</a></li><li><a href="https://realstockdb.github.io/youtube-stock-db-topic-taxonomy.html">유튜브주식DB 콘텐츠 토픽 분류(Taxonomy) 코드표</a></li>
+      </ul>
+    </section><section class="cluster-box">
+      <h3><a href="https://realstockdb.github.io/realtime-db-webhook-spec.html">실시간DB 웹훅 · 연동</a></h3>
+      <p>실시간DB 웹훅(Webhook) 이벤트 전송, 멱등성 키, CRM REST API 연동 및 모니터링 지표</p>
+      <ul class="doc-links">
+        <li><a href="https://realstockdb.github.io/realtime-db-webhook-spec.html">실시간DB 웹훅(Webhook) 저지연 연동 규격서 [핵심 규격]</a></li><li><a href="https://realstockdb.github.io/realtime-db-idempotency-key.html">실시간DB 멱등성 키(Idempotency-Key) 중복 방지 설계</a></li><li><a href="https://realstockdb.github.io/realtime-db-normalization-hashing.html">실시간DB 필드 정규화 및 개인정보 해싱 규격</a></li><li><a href="https://realstockdb.github.io/realtime-db-crm-rest-integration.html">실시간DB 사내 CRM · ERP REST API 연동 가이드</a></li><li><a href="https://realstockdb.github.io/realtime-db-error-code-catalog.html">실시간DB API · 웹훅 상태 코드 및 오류 카탈로그</a></li><li><a href="https://realstockdb.github.io/realtime-db-monitoring-metrics.html">실시간DB 파이프라인 모니터링 · 관측성(Observability) 지표</a></li><li><a href="https://realstockdb.github.io/realtime-db-retention-ttl.html">실시간DB 데이터 보관 주기(TTL) 및 자동 파기 정책</a></li>
+      </ul>
+    </section><section class="cluster-box">
+      <h3><a href="https://realstockdb.github.io/stock-db-validation-standard.html">주식DB 검증 · 컴플라이언스</a></h3>
+      <p>주식DB 무결성 검증, 중복 제거 윈도우, 수신동의 증적 로깅 및 품질 점수 산정 규격</p>
+      <ul class="doc-links">
+        <li><a href="https://realstockdb.github.io/stock-db-validation-standard.html">주식DB 무결성 검증 및 품질 보증 표준 규격 [핵심 규격]</a></li><li><a href="https://realstockdb.github.io/stock-db-pipa-consent-audit.html">주식DB 개인정보보호법(PIPA) 수신동의 증적 스키마</a></li><li><a href="https://realstockdb.github.io/stock-db-deduplication-window.html">주식DB 중복 제거 윈도우(24h · 7d · 30d) 설계 기준</a></li><li><a href="https://realstockdb.github.io/stock-db-quality-scoring.html">주식DB 데이터 품질 점수(Quality Scoring) 산정 모델</a></li><li><a href="https://realstockdb.github.io/stock-db-sandbox-testing.html">주식DB 스테이징 · 샌드박스(Sandbox) 연동 테스트 가이드</a></li><li><a href="https://realstockdb.github.io/stock-db-glossary.html">RealStockDB 기술 용어집(Glossary) — 실시간주식DB · 웹훅</a></li><li><a href="https://realstockdb.github.io/stock-db-technical-faq.html">실시간주식DB · 유튜브주식DB 연동 기술 FAQ 및 트러블슈팅</a></li>
+      </ul>
+    </section>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div><strong>RealStockDB Lab</strong> · 금융 인바운드 데이터 파이프라인 및 웹훅 규격 기술 문서</div>
+      <div>Last Updated: 2026-12-08 · <a href="https://realstockdb.github.io/sitemap.xml">Sitemap</a> · <a href="https://realstockdb.github.io/stock-db-glossary.html">Glossary</a></div>
+    </div>
+  </footer>
+</body>
+</html>

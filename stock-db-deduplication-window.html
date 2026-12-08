@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>주식DB 중복 제거 윈도우(24h · 7d · 30d) 설계 기준 | RealStockDB Docs</title>
+  <meta name="description" content="단기 연타 중복과 중장기 재유입을 구분해 처리하는 24시간 · 7일 · 30일 슬라이딩 윈도우 중복 판별 규격입니다.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://realstockdb.github.io/stock-db-deduplication-window.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="RealStockDB Docs">
+  <meta property="og:title" content="주식DB 중복 제거 윈도우(24h · 7d · 30d) 설계 기준 | RealStockDB Docs">
+  <meta property="og:description" content="단기 연타 중복과 중장기 재유입을 구분해 처리하는 24시간 · 7일 · 30일 슬라이딩 윈도우 중복 판별 규격입니다.">
+  <meta property="og:url" content="https://realstockdb.github.io/stock-db-deduplication-window.html">
+  <link rel="stylesheet" href="https://realstockdb.github.io/style.css">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "주식DB 다중 기간 중복 제거(Deduplication Window) 정책", "description": "단기 연타 중복과 중장기 재유입을 구분해 처리하는 24시간 · 7일 · 30일 슬라이딩 윈도우 중복 판별 규격입니다.", "datePublished": "2026-12-08", "dateModified": "2026-12-08", "author": {"@type": "Organization", "name": "RealStockDB Lab"}, "publisher": {"@type": "Organization", "name": "RealStockDB Lab"}, "mainEntityOfPage": "https://realstockdb.github.io/stock-db-deduplication-window.html"}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "RealStockDB Docs", "item": "https://realstockdb.github.io/"}, {"@type": "ListItem", "position": 2, "name": "주식DB 검증 · 컴플라이언스", "item": "https://realstockdb.github.io/stock-db-validation-standard.html"}, {"@type": "ListItem", "position": 3, "name": "주식DB 중복 제거 윈도우(24h · 7d · 30d) 설계 기준", "item": "https://realstockdb.github.io/stock-db-deduplication-window.html"}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "원본을 7일 후 파기하는데 30일 중복 체크가 가능한 이유가 무엇인가요?", "acceptedAnswer": {"@type": "Answer", "text": "중복 판별 테이블에는 개인을 복원할 수 없는 단방향 HMAC 해시와 만료 시각만 남기므로 개인정보 최소화 원칙과 30일 중복 제어를 동시에 달성합니다."}}, {"@type": "Question", "name": "여러 캠페인 간에 중복 윈도우를 공유해야 하나요, 분리해야 하나요?", "acceptedAnswer": {"@type": "Answer", "text": "24시간 초단기 중복은 전사 공통(global)으로 막아 중복 응대 혼선을 방지하고, 7일 구간은 캠페인 주제별로 유연하게 설정하는 것이 일반적입니다."}}]}</script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="https://realstockdb.github.io/">RealStockDB Docs <span>Spec v1.2</span></a>
+      <nav class="topnav" aria-label="주요 문서 카테고리">
+      <a href="https://realstockdb.github.io/" class="">문서 홈</a>
+      <a href="https://realstockdb.github.io/realtime-stock-db-architecture.html" class="">실시간주식DB</a>
+      <a href="https://realstockdb.github.io/youtube-stock-db-pipeline.html" class="">유튜브주식DB</a>
+      <a href="https://realstockdb.github.io/realtime-db-webhook-spec.html" class="">실시간DB</a>
+      <a href="https://realstockdb.github.io/stock-db-validation-standard.html" class="active">주식DB</a>
+      <a href="https://realstockdb.github.io/stock-db-glossary.html">용어집</a>
+      <a href="https://realstockdb.github.io/stock-db-technical-faq.html">기술 FAQ</a>
+      </nav>
+    </div>
+  </header>
+  <main class="container">
+    <div class="breadcrumb">
+      <a href="https://realstockdb.github.io/">홈</a> &rsaquo;
+      <a href="https://realstockdb.github.io/stock-db-validation-standard.html">주식DB 검증 · 컴플라이언스</a> &rsaquo;
+      <span>주식DB 중복 제거 윈도우(24h · 7d · 30d) 설계 기준</span>
+    </div>
+
+    <article class="card">
+      <div class="article-head">
+        <span class="cat-pill">주식DB 검증 · 컴플라이언스</span>
+        <h1 class="doc-title">주식DB 다중 기간 중복 제거(Deduplication Window) 정책</h1>
+        <p class="lead">주식DB 중복 판별을 단일 기간으로만 묶으면, 실수로 두 번 누른 요청과 한 달 뒤 새로운 이슈 영상으로 다시 신청한 요청을 구분할 수 없습니다. 기간별 구간 정책을 나누어 정교하게 제어해야 합니다.</p>
+        <div class="doc-meta">문서 ID: <code>stock-db-deduplication-window</code> · 최종 갱신: 2026-12-08 · 발행: RealStockDB Lab</div>
+      </div>
+
+      <h2>1. 핵심 기술 규격 요약</h2>
+      <table class="spec-table">
+        <thead>
+          <tr><th>규격 항목</th><th>권장 표준값</th><th>설계 근거 및 유의사항</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>초단기 윈도우 (0~24h)</strong></td><td>하드 중복 차단 (duplicate_24h)</td><td>웹훅 미발송, 중복 통계만 집계</td></tr>
+<tr><td><strong>중기 윈도우 (1~7d)</strong></td><td>캠페인 단위 중복 판별</td><td>동일 캠페인은 차단, 타 주제는 플래그</td></tr>
+<tr><td><strong>장기 윈도우 (8~30d)</strong></td><td>재유입 태깅 (re_engaged_30d)</td><td>수신 측 정책에 따라 전달 허용</td></tr>
+<tr><td><strong>조회 키 구조</strong></td><td>subject_hash + scope_key</td><td>밀리초 단위 Redis/인덱스 고속 조회</td></tr>
+        </tbody>
+      </table>
+
+      <h2>2. 구현 스키마 및 표준 예시</h2>
+      <h3>중복 윈도우 판정 정책 테이블 (JSON)</h3>
+      <pre class="code-block"><code>{
+  &quot;dedupe_rules&quot;: [
+    {&quot;window_hours&quot;: 24, &quot;scope&quot;: &quot;global&quot;, &quot;action&quot;: &quot;DROP_AND_LOG&quot;, &quot;code&quot;: &quot;DUP_24H&quot;},
+    {&quot;window_hours&quot;: 168, &quot;scope&quot;: &quot;same_campaign&quot;, &quot;action&quot;: &quot;DROP_AND_LOG&quot;, &quot;code&quot;: &quot;DUP_7D_CAMP&quot;},
+    {&quot;window_hours&quot;: 720, &quot;scope&quot;: &quot;global&quot;, &quot;action&quot;: &quot;PASS_WITH_TAG&quot;, &quot;tag&quot;: &quot;re_engaged_30d&quot;}
+  ]
+}</code></pre>
+
+      <h2>3. 실무 적용 체크리스트</h2>
+      <ul class="checklist">
+        <li>중복 판별 키로 원본 식별값 대신 HMAC-SHA256 지문(subject_hash)을 사용하면, 원본 데이터를 7일 만에 파기하더라도 30일 중복 검사를 안전하게 유지할 수 있습니다.</li>
+<li>단기 24시간 중복은 Redis TTL 키로 1ms 이내에 차단하고, 7일~30일 구간은 인덱스 테이블로 2차 확인하는 2단 캐시 구조가 효율적입니다.</li>
+<li>중복 판정으로 차단된 건도 발생 채널과 캠페인 ID를 집계해 두면 특정 광고·영상의 중복 노출 피로도를 역산할 수 있습니다.</li>
+      </ul>
+
+      <h2>4. 자주 묻는 기술 질문 (FAQ)</h2>
+      <div class="faq-item">
+          <div class="faq-q">Q. 원본을 7일 후 파기하는데 30일 중복 체크가 가능한 이유가 무엇인가요?</div>
+          <p class="faq-a">중복 판별 테이블에는 개인을 복원할 수 없는 단방향 HMAC 해시와 만료 시각만 남기므로 개인정보 최소화 원칙과 30일 중복 제어를 동시에 달성합니다.</p>
+        </div>
+<div class="faq-item">
+          <div class="faq-q">Q. 여러 캠페인 간에 중복 윈도우를 공유해야 하나요, 분리해야 하나요?</div>
+          <p class="faq-a">24시간 초단기 중복은 전사 공통(global)으로 막아 중복 응대 혼선을 방지하고, 7일 구간은 캠페인 주제별로 유연하게 설정하는 것이 일반적입니다.</p>
+        </div>
+    </article>
+
+    <section class="card">
+      <h2>연관 기술 문서</h2>
+      <div class="related-grid">
+        <a class="related-card" href="https://realstockdb.github.io/stock-db-validation-standard.html">
+          <strong>주식DB 무결성 검증 및 품질 보증 표준 규격</strong>
+          <span>주식DB 검증 · 컴플라이언스</span>
+        </a>
+<a class="related-card" href="https://realstockdb.github.io/stock-db-pipa-consent-audit.html">
+          <strong>주식DB 개인정보보호법(PIPA) 수신동의 증적 스키마</strong>
+          <span>주식DB 검증 · 컴플라이언스</span>
+        </a>
+<a class="related-card" href="https://realstockdb.github.io/stock-db-quality-scoring.html">
+          <strong>주식DB 데이터 품질 점수(Quality Scoring) 산정 모델</strong>
+          <span>주식DB 검증 · 컴플라이언스</span>
+        </a>
+<a class="related-card" href="https://realstockdb.github.io/realtime-stock-db-architecture.html">
+          <strong>실시간주식DB 아키텍처 표준 규격서</strong>
+          <span>실시간주식DB 아키텍처</span>
+        </a>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div><strong>RealStockDB Lab</strong> · 금융 인바운드 데이터 파이프라인 및 웹훅 규격 기술 문서</div>
+      <div>Last Updated: 2026-12-08 · <a href="https://realstockdb.github.io/sitemap.xml">Sitemap</a> · <a href="https://realstockdb.github.io/stock-db-glossary.html">Glossary</a></div>
+    </div>
+  </footer>
+</body>
+</html>

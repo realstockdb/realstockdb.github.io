@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>실시간주식DB 타임스탬프 정규화(KST · UTC) 규칙 | RealStockDB Docs</title>
+  <meta name="description" content="국내 장 운영 시간(KST)과 글로벌 클라우드 인프라(UTC) 간 시간 오차를 없애는 타임스탬프 저장 및 변환 규격입니다.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://realstockdb.github.io/realtime-stock-db-timestamp-sync.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="RealStockDB Docs">
+  <meta property="og:title" content="실시간주식DB 타임스탬프 정규화(KST · UTC) 규칙 | RealStockDB Docs">
+  <meta property="og:description" content="국내 장 운영 시간(KST)과 글로벌 클라우드 인프라(UTC) 간 시간 오차를 없애는 타임스탬프 저장 및 변환 규격입니다.">
+  <meta property="og:url" content="https://realstockdb.github.io/realtime-stock-db-timestamp-sync.html">
+  <link rel="stylesheet" href="https://realstockdb.github.io/style.css">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "실시간주식DB 시계열 타임스탬프(KST · UTC) 정합성 기준", "description": "국내 장 운영 시간(KST)과 글로벌 클라우드 인프라(UTC) 간 시간 오차를 없애는 타임스탬프 저장 및 변환 규격입니다.", "datePublished": "2026-12-08", "dateModified": "2026-12-08", "author": {"@type": "Organization", "name": "RealStockDB Lab"}, "publisher": {"@type": "Organization", "name": "RealStockDB Lab"}, "mainEntityOfPage": "https://realstockdb.github.io/realtime-stock-db-timestamp-sync.html"}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "RealStockDB Docs", "item": "https://realstockdb.github.io/"}, {"@type": "ListItem", "position": 2, "name": "실시간주식DB 아키텍처", "item": "https://realstockdb.github.io/realtime-stock-db-architecture.html"}, {"@type": "ListItem", "position": 3, "name": "실시간주식DB 타임스탬프 정규화(KST · UTC) 규칙", "item": "https://realstockdb.github.io/realtime-stock-db-timestamp-sync.html"}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "DB에는 UTC로 저장하면서 웹훅에는 +09:00을 붙이는 이유가 있나요?", "acceptedAnswer": {"@type": "Answer", "text": "ISO-8601 표준 파서는 +09:00 오프셋을 자동 인식하므로 저장 계층의 글로벌 표준성과 국내 운영자의 가독성을 동시에 얻을 수 있습니다."}}, {"@type": "Question", "name": "밀리초(.240) 단위까지 기록해야 하나요?", "acceptedAnswer": {"@type": "Answer", "text": "동일 초 안에 다수 이벤트가 몰리는 피크 구간에서 정확한 선후 관계와 1초 단위 중복 제출을 구분하려면 밀리초 정밀도가 필수입니다."}}]}</script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="https://realstockdb.github.io/">RealStockDB Docs <span>Spec v1.2</span></a>
+      <nav class="topnav" aria-label="주요 문서 카테고리">
+      <a href="https://realstockdb.github.io/" class="">문서 홈</a>
+      <a href="https://realstockdb.github.io/realtime-stock-db-architecture.html" class="active">실시간주식DB</a>
+      <a href="https://realstockdb.github.io/youtube-stock-db-pipeline.html" class="">유튜브주식DB</a>
+      <a href="https://realstockdb.github.io/realtime-db-webhook-spec.html" class="">실시간DB</a>
+      <a href="https://realstockdb.github.io/stock-db-validation-standard.html" class="">주식DB</a>
+      <a href="https://realstockdb.github.io/stock-db-glossary.html">용어집</a>
+      <a href="https://realstockdb.github.io/stock-db-technical-faq.html">기술 FAQ</a>
+      </nav>
+    </div>
+  </header>
+  <main class="container">
+    <div class="breadcrumb">
+      <a href="https://realstockdb.github.io/">홈</a> &rsaquo;
+      <a href="https://realstockdb.github.io/realtime-stock-db-architecture.html">실시간주식DB 아키텍처</a> &rsaquo;
+      <span>실시간주식DB 타임스탬프 정규화(KST · UTC) 규칙</span>
+    </div>
+
+    <article class="card">
+      <div class="article-head">
+        <span class="cat-pill">실시간주식DB 아키텍처</span>
+        <h1 class="doc-title">실시간주식DB 시계열 타임스탬프(KST · UTC) 정합성 기준</h1>
+        <p class="lead">실시간주식DB는 분·초 단위의 유입 시점이 품질 판별과 리포트 집계에 직접 영향을 미칩니다. 클라이언트 브라우저 시각을 신뢰하지 않고 서버 수신 시각을 단일 기준(Single Source of Truth)으로 삼아야 합니다.</p>
+        <div class="doc-meta">문서 ID: <code>realtime-stock-db-timestamp-sync</code> · 최종 갱신: 2026-12-08 · 발행: RealStockDB Lab</div>
+      </div>
+
+      <h2>1. 핵심 기술 규격 요약</h2>
+      <table class="spec-table">
+        <thead>
+          <tr><th>규격 항목</th><th>권장 표준값</th><th>설계 근거 및 유의사항</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>내부 DB 저장 기준</strong></td><td>UTC (ISO-8601 밀리초)</td><td>타임존 혼선과 서머타임 이슈 원천 제거</td></tr>
+<tr><td><strong>외부 웹훅 표기</strong></td><td>ISO-8601 +09:00 오프셋 명시</td><td>예: 2026-12-08T09:01:15.240+09:00</td></tr>
+<tr><td><strong>클라이언트 시각 처리</strong></td><td>보조 메타(client_ts)로만 기록</td><td>정렬·중복 판별 기준에서 제외</td></tr>
+<tr><td><strong>NTP 오차 허용치</strong></td><td>±50ms 이내</td><td>Chrony 기반 다중 NTP 풀 동기화</td></tr>
+        </tbody>
+      </table>
+
+      <h2>2. 구현 스키마 및 표준 예시</h2>
+      <h3>이중 타임스탬프 메타데이터 구조</h3>
+      <pre class="code-block"><code>{
+  &quot;server_received_utc&quot;: &quot;2026-12-08T00:01:15.240Z&quot;,
+  &quot;display_kst&quot;: &quot;2026-12-08T09:01:15.240+09:00&quot;,
+  &quot;market_session&quot;: &quot;KRX_REGULAR_OPEN&quot;,
+  &quot;client_reported_ts&quot;: &quot;2026-12-08T09:01:14.890+09:00&quot;,
+  &quot;clock_skew_ms&quot;: -350
+}</code></pre>
+
+      <h2>3. 실무 적용 체크리스트</h2>
+      <ul class="checklist">
+        <li>일간 정산 및 일별 리포트 집계는 반드시 Asia/Seoul(UTC+9) 자정 경계를 기준으로 쿼리해 날짜 밀림을 방지합니다.</li>
+<li>클라이언트 시각과 서버 시각 차이(clock_skew_ms)가 1시간 이상 비정상적으로 크면 기기 조작 또는 비정상 스크립트 징후로 플래그합니다.</li>
+<li>로그 파일명과 파티션 키는 YYYY-MM-DD(KST) 형식을 통일해 운영자 조회 혼선을 줄입니다.</li>
+      </ul>
+
+      <h2>4. 자주 묻는 기술 질문 (FAQ)</h2>
+      <div class="faq-item">
+          <div class="faq-q">Q. DB에는 UTC로 저장하면서 웹훅에는 +09:00을 붙이는 이유가 있나요?</div>
+          <p class="faq-a">ISO-8601 표준 파서는 +09:00 오프셋을 자동 인식하므로 저장 계층의 글로벌 표준성과 국내 운영자의 가독성을 동시에 얻을 수 있습니다.</p>
+        </div>
+<div class="faq-item">
+          <div class="faq-q">Q. 밀리초(.240) 단위까지 기록해야 하나요?</div>
+          <p class="faq-a">동일 초 안에 다수 이벤트가 몰리는 피크 구간에서 정확한 선후 관계와 1초 단위 중복 제출을 구분하려면 밀리초 정밀도가 필수입니다.</p>
+        </div>
+    </article>
+
+    <section class="card">
+      <h2>연관 기술 문서</h2>
+      <div class="related-grid">
+        <a class="related-card" href="https://realstockdb.github.io/realtime-stock-db-architecture.html">
+          <strong>실시간주식DB 아키텍처 표준 규격서</strong>
+          <span>실시간주식DB 아키텍처</span>
+        </a>
+<a class="related-card" href="https://realstockdb.github.io/realtime-stock-db-export-formats.html">
+          <strong>실시간주식DB 배치 내보내기(JSONL · CSV · API) 규격</strong>
+          <span>실시간주식DB 아키텍처</span>
+        </a>
+<a class="related-card" href="https://realstockdb.github.io/stock-db-validation-standard.html">
+          <strong>주식DB 무결성 검증 및 품질 보증 표준 규격</strong>
+          <span>주식DB 검증 · 컴플라이언스</span>
+        </a>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div><strong>RealStockDB Lab</strong> · 금융 인바운드 데이터 파이프라인 및 웹훅 규격 기술 문서</div>
+      <div>Last Updated: 2026-12-08 · <a href="https://realstockdb.github.io/sitemap.xml">Sitemap</a> · <a href="https://realstockdb.github.io/stock-db-glossary.html">Glossary</a></div>
+    </div>
+  </footer>
+</body>
+</html>

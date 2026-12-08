@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>유튜브주식DB 세션-이벤트 매핑 및 퍼널 추적 설계 | RealStockDB Docs</title>
+  <meta name="description" content="랜딩 조회부터 폼 입력 시작, 최종 검증 완료까지의 단계별 이벤트를 하나의 session_id로 연결하는 추적 모델입니다.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://realstockdb.github.io/youtube-stock-db-session-mapping.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="RealStockDB Docs">
+  <meta property="og:title" content="유튜브주식DB 세션-이벤트 매핑 및 퍼널 추적 설계 | RealStockDB Docs">
+  <meta property="og:description" content="랜딩 조회부터 폼 입력 시작, 최종 검증 완료까지의 단계별 이벤트를 하나의 session_id로 연결하는 추적 모델입니다.">
+  <meta property="og:url" content="https://realstockdb.github.io/youtube-stock-db-session-mapping.html">
+  <link rel="stylesheet" href="https://realstockdb.github.io/style.css">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "유튜브주식DB 퍼널 이벤트 매핑(View → Start → Submit)", "description": "랜딩 조회부터 폼 입력 시작, 최종 검증 완료까지의 단계별 이벤트를 하나의 session_id로 연결하는 추적 모델입니다.", "datePublished": "2026-12-08", "dateModified": "2026-12-08", "author": {"@type": "Organization", "name": "RealStockDB Lab"}, "publisher": {"@type": "Organization", "name": "RealStockDB Lab"}, "mainEntityOfPage": "https://realstockdb.github.io/youtube-stock-db-session-mapping.html"}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "RealStockDB Docs", "item": "https://realstockdb.github.io/"}, {"@type": "ListItem", "position": 2, "name": "유튜브주식DB 파이프라인", "item": "https://realstockdb.github.io/youtube-stock-db-pipeline.html"}, {"@type": "ListItem", "position": 3, "name": "유튜브주식DB 세션-이벤트 매핑 및 퍼널 추적 설계", "item": "https://realstockdb.github.io/youtube-stock-db-session-mapping.html"}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "퍼널 이벤트 로그를 운영 DB와 같은 테이블에 저장해도 되나요?", "acceptedAnswer": {"@type": "Answer", "text": "page_view 로그는 제출 건수보다 수십 배 많으므로 시계열 분석 테이블이나 별도 로그 버킷으로 분리해야 운영 DB 성능이 유지됩니다."}}, {"@type": "Question", "name": "익명 session_id만으로도 캠페인 효율 분석이 가능한가요?", "acceptedAnswer": {"@type": "Answer", "text": "네, session_id에 최초 utm_campaign과 utm_content가 연결되어 있으므로 개인정보 없이도 영상별 전환 효율을 정밀 측정할 수 있습니다."}}]}</script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="https://realstockdb.github.io/">RealStockDB Docs <span>Spec v1.2</span></a>
+      <nav class="topnav" aria-label="주요 문서 카테고리">
+      <a href="https://realstockdb.github.io/" class="">문서 홈</a>
+      <a href="https://realstockdb.github.io/realtime-stock-db-architecture.html" class="">실시간주식DB</a>
+      <a href="https://realstockdb.github.io/youtube-stock-db-pipeline.html" class="active">유튜브주식DB</a>
+      <a href="https://realstockdb.github.io/realtime-db-webhook-spec.html" class="">실시간DB</a>
+      <a href="https://realstockdb.github.io/stock-db-validation-standard.html" class="">주식DB</a>
+      <a href="https://realstockdb.github.io/stock-db-glossary.html">용어집</a>
+      <a href="https://realstockdb.github.io/stock-db-technical-faq.html">기술 FAQ</a>
+      </nav>
+    </div>
+  </header>
+  <main class="container">
+    <div class="breadcrumb">
+      <a href="https://realstockdb.github.io/">홈</a> &rsaquo;
+      <a href="https://realstockdb.github.io/youtube-stock-db-pipeline.html">유튜브주식DB 파이프라인</a> &rsaquo;
+      <span>유튜브주식DB 세션-이벤트 매핑 및 퍼널 추적 설계</span>
+    </div>
+
+    <article class="card">
+      <div class="article-head">
+        <span class="cat-pill">유튜브주식DB 파이프라인</span>
+        <h1 class="doc-title">유튜브주식DB 퍼널 이벤트 매핑(View → Start → Submit)</h1>
+        <p class="lead">최종 제출 데이터만 저장하면 어느 단계에서 병목이나 이탈이 발생했는지 알 수 없습니다. 퍼널 4단계 이벤트를 경량 비콘(Beacon)으로 연결하면 유튜브주식DB 파이프라인 효율을 정량 개선할 수 있습니다.</p>
+        <div class="doc-meta">문서 ID: <code>youtube-stock-db-session-mapping</code> · 최종 갱신: 2026-12-08 · 발행: RealStockDB Lab</div>
+      </div>
+
+      <h2>1. 핵심 기술 규격 요약</h2>
+      <table class="spec-table">
+        <thead>
+          <tr><th>규격 항목</th><th>권장 표준값</th><th>설계 근거 및 유의사항</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>퍼널 4단계 이벤트</strong></td><td>page_view → form_focus → form_submit → verified</td><td>단계별 전환율(CVR) 실시간 산출</td></tr>
+<tr><td><strong>전송 API</strong></td><td>navigator.sendBeacon / fetch keepalive</td><td>페이지 이탈 시점 로그 유실 최소화</td></tr>
+<tr><td><strong>세션 식별자</strong></td><td>128-bit 무작위 session_id (익명)</td><td>개인 식별 정보와 완전 분리</td></tr>
+<tr><td><strong>세션 만료 기준</strong></td><td>비활성 30분 경과 시 신규 세션</td><td>표준 웹 분석 기준과 동일</td></tr>
+        </tbody>
+      </table>
+
+      <h2>2. 구현 스키마 및 표준 예시</h2>
+      <h3>퍼널 단계별 경량 이벤트 레코드 예시</h3>
+      <pre class="code-block"><code>[
+  {&quot;session_id&quot;: &quot;ses_8f91a2c0&quot;, &quot;step&quot;: &quot;page_view&quot;, &quot;ts&quot;: &quot;2026-12-08T10:10:01+09:00&quot;},
+  {&quot;session_id&quot;: &quot;ses_8f91a2c0&quot;, &quot;step&quot;: &quot;form_focus&quot;, &quot;ts&quot;: &quot;2026-12-08T10:10:19+09:00&quot;},
+  {&quot;session_id&quot;: &quot;ses_8f91a2c0&quot;, &quot;step&quot;: &quot;form_submit&quot;, &quot;ts&quot;: &quot;2026-12-08T10:10:44+09:00&quot;},
+  {&quot;session_id&quot;: &quot;ses_8f91a2c0&quot;, &quot;step&quot;: &quot;verified&quot;, &quot;ts&quot;: &quot;2026-12-08T10:10:45+09:00&quot;}
+]</code></pre>
+
+      <h2>3. 실무 적용 체크리스트</h2>
+      <ul class="checklist">
+        <li>form_focus 대비 form_submit 비율이 급락하면 특정 입력 필드 검증 오류나 모바일 UI 깨짐이 발생했다는 즉각적 신호입니다.</li>
+<li>verified 단계에 도달한 세션에만 최종 event_id를 연결해 미완료 이탈 데이터가 운영 DB에 섞이지 않도록 분리합니다.</li>
+<li>비콘 수집 엔드포인트는 핵심 제출 API와 별도 서브 경로로 분리해 분석 트래픽이 수집 처리량에 영향을 주지 않게 설계합니다.</li>
+      </ul>
+
+      <h2>4. 자주 묻는 기술 질문 (FAQ)</h2>
+      <div class="faq-item">
+          <div class="faq-q">Q. 퍼널 이벤트 로그를 운영 DB와 같은 테이블에 저장해도 되나요?</div>
+          <p class="faq-a">page_view 로그는 제출 건수보다 수십 배 많으므로 시계열 분석 테이블이나 별도 로그 버킷으로 분리해야 운영 DB 성능이 유지됩니다.</p>
+        </div>
+<div class="faq-item">
+          <div class="faq-q">Q. 익명 session_id만으로도 캠페인 효율 분석이 가능한가요?</div>
+          <p class="faq-a">네, session_id에 최초 utm_campaign과 utm_content가 연결되어 있으므로 개인정보 없이도 영상별 전환 효율을 정밀 측정할 수 있습니다.</p>
+        </div>
+    </article>
+
+    <section class="card">
+      <h2>연관 기술 문서</h2>
+      <div class="related-grid">
+        <a class="related-card" href="https://realstockdb.github.io/youtube-stock-db-pipeline.html">
+          <strong>유튜브주식DB 유입 트래킹 및 수집 파이프라인 가이드</strong>
+          <span>유튜브주식DB 파이프라인</span>
+        </a>
+<a class="related-card" href="https://realstockdb.github.io/youtube-stock-db-utm-attribution.html">
+          <strong>유튜브주식DB UTM 파라미터 네이밍 및 어트리뷰션 규격</strong>
+          <span>유튜브주식DB 파이프라인</span>
+        </a>
+<a class="related-card" href="https://realstockdb.github.io/youtube-stock-db-optin-form-schema.html">
+          <strong>유튜브주식DB 랜딩 폼 옵트인 입력 스키마 설계</strong>
+          <span>유튜브주식DB 파이프라인</span>
+        </a>
+<a class="related-card" href="https://realstockdb.github.io/realtime-stock-db-architecture.html">
+          <strong>실시간주식DB 아키텍처 표준 규격서</strong>
+          <span>실시간주식DB 아키텍처</span>
+        </a>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div><strong>RealStockDB Lab</strong> · 금융 인바운드 데이터 파이프라인 및 웹훅 규격 기술 문서</div>
+      <div>Last Updated: 2026-12-08 · <a href="https://realstockdb.github.io/sitemap.xml">Sitemap</a> · <a href="https://realstockdb.github.io/stock-db-glossary.html">Glossary</a></div>
+    </div>
+  </footer>
+</body>
+</html>

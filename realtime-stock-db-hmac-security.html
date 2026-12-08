@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>실시간주식DB TLS · HMAC-SHA256 웹훅 서명 보안 | RealStockDB Docs</title>
+  <meta name="description" content="위변조 요청과 리플레이 공격을 차단하기 위한 HMAC-SHA256 서명 헤더 생성 및 수신 측 검증 절차입니다.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://realstockdb.github.io/realtime-stock-db-hmac-security.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="RealStockDB Docs">
+  <meta property="og:title" content="실시간주식DB TLS · HMAC-SHA256 웹훅 서명 보안 | RealStockDB Docs">
+  <meta property="og:description" content="위변조 요청과 리플레이 공격을 차단하기 위한 HMAC-SHA256 서명 헤더 생성 및 수신 측 검증 절차입니다.">
+  <meta property="og:url" content="https://realstockdb.github.io/realtime-stock-db-hmac-security.html">
+  <link rel="stylesheet" href="https://realstockdb.github.io/style.css">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "실시간주식DB 웹훅 서명 검증 및 전송 구간 암호화", "description": "위변조 요청과 리플레이 공격을 차단하기 위한 HMAC-SHA256 서명 헤더 생성 및 수신 측 검증 절차입니다.", "datePublished": "2026-12-08", "dateModified": "2026-12-08", "author": {"@type": "Organization", "name": "RealStockDB Lab"}, "publisher": {"@type": "Organization", "name": "RealStockDB Lab"}, "mainEntityOfPage": "https://realstockdb.github.io/realtime-stock-db-hmac-security.html"}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "RealStockDB Docs", "item": "https://realstockdb.github.io/"}, {"@type": "ListItem", "position": 2, "name": "실시간주식DB 아키텍처", "item": "https://realstockdb.github.io/realtime-stock-db-architecture.html"}, {"@type": "ListItem", "position": 3, "name": "실시간주식DB TLS · HMAC-SHA256 웹훅 서명 보안", "item": "https://realstockdb.github.io/realtime-stock-db-hmac-security.html"}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "리플레이 허용 창을 5분으로 제한했을 때 서버 시계가 어긋나면 어떻게 되나요?", "acceptedAnswer": {"@type": "Answer", "text": "송수신 서버 모두 NTP(Network Time Protocol) 동기화를 유지해야 하며, 드리프트가 10초 이상 감지되면 운영 경보를 발생시킵니다."}}, {"@type": "Question", "name": "키 로테이션 중 중단 없이 교체하는 방법이 있나요?", "acceptedAnswer": {"@type": "Answer", "text": "수신 서버가 Primary Key와 Secondary Key 두 개를 순차 검증하도록 두고, 발송 측 키를 바꾼 뒤 24시간 후 구 키를 폐기하면 무중단 전환이 가능합니다."}}]}</script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="https://realstockdb.github.io/">RealStockDB Docs <span>Spec v1.2</span></a>
+      <nav class="topnav" aria-label="주요 문서 카테고리">
+      <a href="https://realstockdb.github.io/" class="">문서 홈</a>
+      <a href="https://realstockdb.github.io/realtime-stock-db-architecture.html" class="active">실시간주식DB</a>
+      <a href="https://realstockdb.github.io/youtube-stock-db-pipeline.html" class="">유튜브주식DB</a>
+      <a href="https://realstockdb.github.io/realtime-db-webhook-spec.html" class="">실시간DB</a>
+      <a href="https://realstockdb.github.io/stock-db-validation-standard.html" class="">주식DB</a>
+      <a href="https://realstockdb.github.io/stock-db-glossary.html">용어집</a>
+      <a href="https://realstockdb.github.io/stock-db-technical-faq.html">기술 FAQ</a>
+      </nav>
+    </div>
+  </header>
+  <main class="container">
+    <div class="breadcrumb">
+      <a href="https://realstockdb.github.io/">홈</a> &rsaquo;
+      <a href="https://realstockdb.github.io/realtime-stock-db-architecture.html">실시간주식DB 아키텍처</a> &rsaquo;
+      <span>실시간주식DB TLS · HMAC-SHA256 웹훅 서명 보안</span>
+    </div>
+
+    <article class="card">
+      <div class="article-head">
+        <span class="cat-pill">실시간주식DB 아키텍처</span>
+        <h1 class="doc-title">실시간주식DB 웹훅 서명 검증 및 전송 구간 암호화</h1>
+        <p class="lead">외부에 열려 있는 실시간주식DB 웹훅 엔드포인트는 단순 IP 허용만으로는 스푸핑을 막기 어렵습니다. 요청 본문과 타임스탬프를 결합한 HMAC-SHA256 서명 검증이 필수입니다.</p>
+        <div class="doc-meta">문서 ID: <code>realtime-stock-db-hmac-security</code> · 최종 갱신: 2026-12-08 · 발행: RealStockDB Lab</div>
+      </div>
+
+      <h2>1. 핵심 기술 규격 요약</h2>
+      <table class="spec-table">
+        <thead>
+          <tr><th>규격 항목</th><th>권장 표준값</th><th>설계 근거 및 유의사항</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>전송 암호화</strong></td><td>TLS 1.3 (TLS 1.2 이하 비활성)</td><td>HSTS 헤더 및 최신 암호화 스위트 적용</td></tr>
+<tr><td><strong>서명 알고리즘</strong></td><td>HMAC-SHA256 (Hex Digest)</td><td>공유 시크릿 키 최소 256-bit 무작위 문자열</td></tr>
+<tr><td><strong>리플레이 허용 창</strong></td><td>±300초 (5분)</td><td>허용 시간 초과 타임스탬프 요청은 401 거절</td></tr>
+<tr><td><strong>키 로테이션 주기</strong></td><td>90일 단위 듀얼 키 전환</td><td>구 키와 신 키를 24시간 동시 검증</td></tr>
+        </tbody>
+      </table>
+
+      <h2>2. 구현 스키마 및 표준 예시</h2>
+      <h3>HTTP 요청 헤더 및 서명 문자열 조합 규격</h3>
+      <pre class="code-block"><code>POST /webhooks/realstockdb HTTP/1.1
+Host: receiver.example.internal
+Content-Type: application/json; charset=utf-8
+X-RSDB-Timestamp: 1765156934
+X-RSDB-Signature: v1=6c8f3b2190a4e1c7d82a45f9103b7a1e2c5f901a4d7b2e88a1c3f4d9e0b21a5c
+
+# Signing Base String:
+# &quot;{X-RSDB-Timestamp}.{raw_request_body}&quot; </code></pre>
+
+      <h2>3. 실무 적용 체크리스트</h2>
+      <ul class="checklist">
+        <li>서명 비교 시 일반 문자열 동등 비교(==) 대신 타이밍 공격을 방지하는 상수 시간 비교 함수(hmac.compare_digest)를 사용합니다.</li>
+<li>JSON을 파싱했다가 다시 직렬화하면 공백 순서가 달라져 서명이 깨지므로 반드시 원본 Raw Body 바이트 그대로 검증합니다.</li>
+<li>시크릿 키는 소스 코드나 Git 저장소에 절대 커밋하지 않고 환경 변수나 비밀 관리소(Secrets Manager)에서 주입합니다.</li>
+      </ul>
+
+      <h2>4. 자주 묻는 기술 질문 (FAQ)</h2>
+      <div class="faq-item">
+          <div class="faq-q">Q. 리플레이 허용 창을 5분으로 제한했을 때 서버 시계가 어긋나면 어떻게 되나요?</div>
+          <p class="faq-a">송수신 서버 모두 NTP(Network Time Protocol) 동기화를 유지해야 하며, 드리프트가 10초 이상 감지되면 운영 경보를 발생시킵니다.</p>
+        </div>
+<div class="faq-item">
+          <div class="faq-q">Q. 키 로테이션 중 중단 없이 교체하는 방법이 있나요?</div>
+          <p class="faq-a">수신 서버가 Primary Key와 Secondary Key 두 개를 순차 검증하도록 두고, 발송 측 키를 바꾼 뒤 24시간 후 구 키를 폐기하면 무중단 전환이 가능합니다.</p>
+        </div>
+    </article>
+
+    <section class="card">
+      <h2>연관 기술 문서</h2>
+      <div class="related-grid">
+        <a class="related-card" href="https://realstockdb.github.io/realtime-stock-db-architecture.html">
+          <strong>실시간주식DB 아키텍처 표준 규격서</strong>
+          <span>실시간주식DB 아키텍처</span>
+        </a>
+<a class="related-card" href="https://realstockdb.github.io/realtime-stock-db-timestamp-sync.html">
+          <strong>실시간주식DB 타임스탬프 정규화(KST · UTC) 규칙</strong>
+          <span>실시간주식DB 아키텍처</span>
+        </a>
+<a class="related-card" href="https://realstockdb.github.io/realtime-stock-db-rate-limiting.html">
+          <strong>실시간주식DB 트래픽 버스트 제어 및 Rate Limiting</strong>
+          <span>실시간주식DB 아키텍처</span>
+        </a>
+<a class="related-card" href="https://realstockdb.github.io/youtube-stock-db-pipeline.html">
+          <strong>유튜브주식DB 유입 트래킹 및 수집 파이프라인 가이드</strong>
+          <span>유튜브주식DB 파이프라인</span>
+        </a>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div><strong>RealStockDB Lab</strong> · 금융 인바운드 데이터 파이프라인 및 웹훅 규격 기술 문서</div>
+      <div>Last Updated: 2026-12-08 · <a href="https://realstockdb.github.io/sitemap.xml">Sitemap</a> · <a href="https://realstockdb.github.io/stock-db-glossary.html">Glossary</a></div>
+    </div>
+  </footer>
+</body>
+</html>

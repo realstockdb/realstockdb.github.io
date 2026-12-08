@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>주식DB 개인정보보호법(PIPA) 수신동의 증적 스키마 | RealStockDB Docs</title>
+  <meta name="description" content="개인정보보호법 준수를 위해 수집·이용 동의 시점, 약관 버전, 고지 항목을 불변 레코드로 기록하는 감사 스키마입니다.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://realstockdb.github.io/stock-db-pipa-consent-audit.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="RealStockDB Docs">
+  <meta property="og:title" content="주식DB 개인정보보호법(PIPA) 수신동의 증적 스키마 | RealStockDB Docs">
+  <meta property="og:description" content="개인정보보호법 준수를 위해 수집·이용 동의 시점, 약관 버전, 고지 항목을 불변 레코드로 기록하는 감사 스키마입니다.">
+  <meta property="og:url" content="https://realstockdb.github.io/stock-db-pipa-consent-audit.html">
+  <link rel="stylesheet" href="https://realstockdb.github.io/style.css">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "주식DB 옵트인 수신동의 증적(Audit Trail) 저장 규격", "description": "개인정보보호법 준수를 위해 수집·이용 동의 시점, 약관 버전, 고지 항목을 불변 레코드로 기록하는 감사 스키마입니다.", "datePublished": "2026-12-08", "dateModified": "2026-12-08", "author": {"@type": "Organization", "name": "RealStockDB Lab"}, "publisher": {"@type": "Organization", "name": "RealStockDB Lab"}, "mainEntityOfPage": "https://realstockdb.github.io/stock-db-pipa-consent-audit.html"}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "RealStockDB Docs", "item": "https://realstockdb.github.io/"}, {"@type": "ListItem", "position": 2, "name": "주식DB 검증 · 컴플라이언스", "item": "https://realstockdb.github.io/stock-db-validation-standard.html"}, {"@type": "ListItem", "position": 3, "name": "주식DB 개인정보보호법(PIPA) 수신동의 증적 스키마", "item": "https://realstockdb.github.io/stock-db-pipa-consent-audit.html"}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "약관 원문 전체를 매 레코드마다 저장하면 용량이 너무 커지지 않나요?", "acceptedAnswer": {"@type": "Answer", "text": "약관 원문은 별도 policy_versions 테이블에 1건씩만 보관하고, 각 동의 레코드에는 version 코드와 text_sha256 해시만 참조하면 용량과 법적 무결성을 모두 챙길 수 있습니다."}}, {"@type": "Question", "name": "필수 동의와 선택 동의를 하나의 체크박스로 묶어도 되나요?", "acceptedAnswer": {"@type": "Answer", "text": "원칙적으로 필수 수집·이용 항목과 선택적 홍보·마케팅 항목은 사용자가 각각 독립적으로 선택할 수 있도록 체크박스를 분리해야 합니다."}}]}</script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="https://realstockdb.github.io/">RealStockDB Docs <span>Spec v1.2</span></a>
+      <nav class="topnav" aria-label="주요 문서 카테고리">
+      <a href="https://realstockdb.github.io/" class="">문서 홈</a>
+      <a href="https://realstockdb.github.io/realtime-stock-db-architecture.html" class="">실시간주식DB</a>
+      <a href="https://realstockdb.github.io/youtube-stock-db-pipeline.html" class="">유튜브주식DB</a>
+      <a href="https://realstockdb.github.io/realtime-db-webhook-spec.html" class="">실시간DB</a>
+      <a href="https://realstockdb.github.io/stock-db-validation-standard.html" class="active">주식DB</a>
+      <a href="https://realstockdb.github.io/stock-db-glossary.html">용어집</a>
+      <a href="https://realstockdb.github.io/stock-db-technical-faq.html">기술 FAQ</a>
+      </nav>
+    </div>
+  </header>
+  <main class="container">
+    <div class="breadcrumb">
+      <a href="https://realstockdb.github.io/">홈</a> &rsaquo;
+      <a href="https://realstockdb.github.io/stock-db-validation-standard.html">주식DB 검증 · 컴플라이언스</a> &rsaquo;
+      <span>주식DB 개인정보보호법(PIPA) 수신동의 증적 스키마</span>
+    </div>
+
+    <article class="card">
+      <div class="article-head">
+        <span class="cat-pill">주식DB 검증 · 컴플라이언스</span>
+        <h1 class="doc-title">주식DB 옵트인 수신동의 증적(Audit Trail) 저장 규격</h1>
+        <p class="lead">합법적이고 지속 가능한 주식DB 파이프라인의 전제는 적법한 자발적 동의와 그 증적의 투명한 보관입니다. 단순 체크 여부(true)만 남기지 말고, 당시 고지된 약관 버전과 수집 경로를 함께 박제해야 합니다.</p>
+        <div class="doc-meta">문서 ID: <code>stock-db-pipa-consent-audit</code> · 최종 갱신: 2026-12-08 · 발행: RealStockDB Lab</div>
+      </div>
+
+      <h2>1. 핵심 기술 규격 요약</h2>
+      <table class="spec-table">
+        <thead>
+          <tr><th>규격 항목</th><th>권장 표준값</th><th>설계 근거 및 유의사항</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>동의 방식</strong></td><td>개별 명시적 옵트인 (사전 체크 금지)</td><td>필수 동의와 선택 동의 항목 분리</td></tr>
+<tr><td><strong>약관 버전 식별</strong></td><td>consent_policy_ver + policy_sha256</td><td>당시 노출된 약관 원문 해시 고정</td></tr>
+<tr><td><strong>증적 메타데이터</strong></td><td>UTC/KST 시각, 유입 URL, 마스킹 IP</td><td>분쟁·점검 시 즉각 소명 가능</td></tr>
+<tr><td><strong>철회(Opt-out) 연동</strong></td><td>수신거부 요청 시 즉시 Suppression 등록</td><td>재전송·중복 발송 원천 차단</td></tr>
+        </tbody>
+      </table>
+
+      <h2>2. 구현 스키마 및 표준 예시</h2>
+      <h3>불변 동의 증적 원장 레코드 예시 (JSON)</h3>
+      <pre class="code-block"><code>{
+  &quot;audit_id&quot;: &quot;aud_0193d4c0a912&quot;,
+  &quot;event_id&quot;: &quot;0193d4a8-19c2-7f01-a011-8c1209de3310&quot;,
+  &quot;consent_items&quot;: {
+    &quot;collection_use_required&quot;: true,
+    &quot;third_party_notice_read&quot;: true,
+    &quot;marketing_optional&quot;: false
+  },
+  &quot;policy_snapshot&quot;: {
+    &quot;version&quot;: &quot;2026-11-v2&quot;,
+    &quot;text_sha256&quot;: &quot;e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855&quot;
+  },
+  &quot;captured_at&quot;: &quot;2026-12-08T10:02:14.320+09:00&quot;,
+  &quot;source_url&quot;: &quot;https://example-landing.internal/briefing/sector-report&quot;
+}</code></pre>
+
+      <h2>3. 실무 적용 체크리스트</h2>
+      <ul class="checklist">
+        <li>개인정보 처리방침 문구가 한 글자라도 개정되면 기존 버전을 덮어쓰지 않고 새 버전 번호와 SHA-256 해시를 발급해 과거 동의 시점의 원문을 재현할 수 있게 유지합니다.</li>
+<li>사용자가 동의 철회(Opt-out)를 요청하면 즉시 Suppression 해시 목록에 추가해 이후 파이프라인 전송 단계에서 자동 차단되도록 연동합니다.</li>
+<li>동의 증적 원장은 UPDATE와 DELETE 권한을 제거한 Append-Only 구조로 운영해 내부 변조 가능성을 차단합니다.</li>
+      </ul>
+
+      <h2>4. 자주 묻는 기술 질문 (FAQ)</h2>
+      <div class="faq-item">
+          <div class="faq-q">Q. 약관 원문 전체를 매 레코드마다 저장하면 용량이 너무 커지지 않나요?</div>
+          <p class="faq-a">약관 원문은 별도 policy_versions 테이블에 1건씩만 보관하고, 각 동의 레코드에는 version 코드와 text_sha256 해시만 참조하면 용량과 법적 무결성을 모두 챙길 수 있습니다.</p>
+        </div>
+<div class="faq-item">
+          <div class="faq-q">Q. 필수 동의와 선택 동의를 하나의 체크박스로 묶어도 되나요?</div>
+          <p class="faq-a">원칙적으로 필수 수집·이용 항목과 선택적 홍보·마케팅 항목은 사용자가 각각 독립적으로 선택할 수 있도록 체크박스를 분리해야 합니다.</p>
+        </div>
+    </article>
+
+    <section class="card">
+      <h2>연관 기술 문서</h2>
+      <div class="related-grid">
+        <a class="related-card" href="https://realstockdb.github.io/stock-db-validation-standard.html">
+          <strong>주식DB 무결성 검증 및 품질 보증 표준 규격</strong>
+          <span>주식DB 검증 · 컴플라이언스</span>
+        </a>
+<a class="related-card" href="https://realstockdb.github.io/stock-db-deduplication-window.html">
+          <strong>주식DB 중복 제거 윈도우(24h · 7d · 30d) 설계 기준</strong>
+          <span>주식DB 검증 · 컴플라이언스</span>
+        </a>
+<a class="related-card" href="https://realstockdb.github.io/realtime-db-webhook-spec.html">
+          <strong>실시간DB 웹훅(Webhook) 저지연 연동 규격서</strong>
+          <span>실시간DB 웹훅 · 연동</span>
+        </a>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div><strong>RealStockDB Lab</strong> · 금융 인바운드 데이터 파이프라인 및 웹훅 규격 기술 문서</div>
+      <div>Last Updated: 2026-12-08 · <a href="https://realstockdb.github.io/sitemap.xml">Sitemap</a> · <a href="https://realstockdb.github.io/stock-db-glossary.html">Glossary</a></div>
+    </div>
+  </footer>
+</body>
+</html>

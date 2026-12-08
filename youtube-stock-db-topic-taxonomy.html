@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>유튜브주식DB 콘텐츠 토픽 분류(Taxonomy) 코드표 | RealStockDB Docs</title>
+  <meta name="description" content="국내 주식, 미국 증시, ETF·배당, 거시경제 등 유튜브 금융 영상 주제를 표준 코드로 매핑하는 분류 규격입니다.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://realstockdb.github.io/youtube-stock-db-topic-taxonomy.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="RealStockDB Docs">
+  <meta property="og:title" content="유튜브주식DB 콘텐츠 토픽 분류(Taxonomy) 코드표 | RealStockDB Docs">
+  <meta property="og:description" content="국내 주식, 미국 증시, ETF·배당, 거시경제 등 유튜브 금융 영상 주제를 표준 코드로 매핑하는 분류 규격입니다.">
+  <meta property="og:url" content="https://realstockdb.github.io/youtube-stock-db-topic-taxonomy.html">
+  <link rel="stylesheet" href="https://realstockdb.github.io/style.css">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "유튜브주식DB 영상 주제 분류 체계 및 태깅 표준", "description": "국내 주식, 미국 증시, ETF·배당, 거시경제 등 유튜브 금융 영상 주제를 표준 코드로 매핑하는 분류 규격입니다.", "datePublished": "2026-12-08", "dateModified": "2026-12-08", "author": {"@type": "Organization", "name": "RealStockDB Lab"}, "publisher": {"@type": "Organization", "name": "RealStockDB Lab"}, "mainEntityOfPage": "https://realstockdb.github.io/youtube-stock-db-topic-taxonomy.html"}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "RealStockDB Docs", "item": "https://realstockdb.github.io/"}, {"@type": "ListItem", "position": 2, "name": "유튜브주식DB 파이프라인", "item": "https://realstockdb.github.io/youtube-stock-db-pipeline.html"}, {"@type": "ListItem", "position": 3, "name": "유튜브주식DB 콘텐츠 토픽 분류(Taxonomy) 코드표", "item": "https://realstockdb.github.io/youtube-stock-db-topic-taxonomy.html"}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "하나의 영상이 여러 주제를 다룰 때는 어떻게 분류하나요?", "acceptedAnswer": {"@type": "Answer", "text": "핵심 주제를 primary_topic 1개로 지정하고 나머지 연관 주제를 secondary_tags 배열에 최대 3개까지 기록합니다."}}, {"@type": "Question", "name": "코드 체계를 바꿀 때 과거 데이터는 어떻게 처리하나요?", "acceptedAnswer": {"@type": "Answer", "text": "구 코드를 삭제하지 않고 deprecated: true와 replaced_by 필드를 연결해 분석 쿼리에서 자동 매핑되도록 유지합니다."}}]}</script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="https://realstockdb.github.io/">RealStockDB Docs <span>Spec v1.2</span></a>
+      <nav class="topnav" aria-label="주요 문서 카테고리">
+      <a href="https://realstockdb.github.io/" class="">문서 홈</a>
+      <a href="https://realstockdb.github.io/realtime-stock-db-architecture.html" class="">실시간주식DB</a>
+      <a href="https://realstockdb.github.io/youtube-stock-db-pipeline.html" class="active">유튜브주식DB</a>
+      <a href="https://realstockdb.github.io/realtime-db-webhook-spec.html" class="">실시간DB</a>
+      <a href="https://realstockdb.github.io/stock-db-validation-standard.html" class="">주식DB</a>
+      <a href="https://realstockdb.github.io/stock-db-glossary.html">용어집</a>
+      <a href="https://realstockdb.github.io/stock-db-technical-faq.html">기술 FAQ</a>
+      </nav>
+    </div>
+  </header>
+  <main class="container">
+    <div class="breadcrumb">
+      <a href="https://realstockdb.github.io/">홈</a> &rsaquo;
+      <a href="https://realstockdb.github.io/youtube-stock-db-pipeline.html">유튜브주식DB 파이프라인</a> &rsaquo;
+      <span>유튜브주식DB 콘텐츠 토픽 분류(Taxonomy) 코드표</span>
+    </div>
+
+    <article class="card">
+      <div class="article-head">
+        <span class="cat-pill">유튜브주식DB 파이프라인</span>
+        <h1 class="doc-title">유튜브주식DB 영상 주제 분류 체계 및 태깅 표준</h1>
+        <p class="lead">유튜브주식DB가 다양한 주제의 영상에서 수집될 때 표준 분류 코드(Taxonomy)를 부여해 두면, 수신 측 시스템이 관심 분야별로 자동 라우팅하고 리포트를 생성할 수 있습니다.</p>
+        <div class="doc-meta">문서 ID: <code>youtube-stock-db-topic-taxonomy</code> · 최종 갱신: 2026-12-08 · 발행: RealStockDB Lab</div>
+      </div>
+
+      <h2>1. 핵심 기술 규격 요약</h2>
+      <table class="spec-table">
+        <thead>
+          <tr><th>규격 항목</th><th>권장 표준값</th><th>설계 근거 및 유의사항</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>코드 구조</strong></td><td>{region}_{category}_{subtopic}</td><td>최대 3계층 계층형 코드 체계</td></tr>
+<tr><td><strong>최대 태그 수</strong></td><td>주 토픽 1개 + 보조 태그 최대 3개</td><td>과도한 중복 태깅 방지</td></tr>
+<tr><td><strong>미분류 처리</strong></td><td>general_market_overview 기본값</td><td>빈 값(null) 적재 방지</td></tr>
+<tr><td><strong>코드 사전 관리</strong></td><td>JSON 마스터 테이블 버전 관리</td><td>임의 문자열 입력 금지</td></tr>
+        </tbody>
+      </table>
+
+      <h2>2. 구현 스키마 및 표준 예시</h2>
+      <h3>표준 토픽 마스터 코드표 예시</h3>
+      <pre class="code-block"><code>{
+  &quot;taxonomy_version&quot;: &quot;2026.4&quot;,
+  &quot;topics&quot;: [
+    {&quot;code&quot;: &quot;kr_equity_semiconductor&quot;, &quot;label&quot;: &quot;국내 반도체 · IT 대형주&quot;},
+    {&quot;code&quot;: &quot;kr_equity_dividend&quot;, &quot;label&quot;: &quot;국내 배당 · 가치주&quot;},
+    {&quot;code&quot;: &quot;us_equity_bigtech&quot;, &quot;label&quot;: &quot;미국 빅테크 · AI 섹터&quot;},
+    {&quot;code&quot;: &quot;etf_index_allocation&quot;, &quot;label&quot;: &quot;국내외 지수 · 배당 ETF&quot;},
+    {&quot;code&quot;: &quot;macro_rate_fx&quot;, &quot;label&quot;: &quot;금리 · 환율 · 거시경제 동향&quot;}
+  ]
+}</code></pre>
+
+      <h2>3. 실무 적용 체크리스트</h2>
+      <ul class="checklist">
+        <li>영상 제목 문자열을 그대로 저장하면 제목 수정 시 데이터가 갈라지므로, 고정된 영문 토픽 코드를 1차 키로 사용합니다.</li>
+<li>신규 섹터 이슈가 생기면 기존 코드를 덮어쓰지 않고 마스터 사전에 새 코드를 추가해 과거 통계 연속성을 유지합니다.</li>
+<li>프론트엔드와 백엔드가 동일한 JSON 마스터 파일을 참조하도록 구성해 코드 불일치 오류를 없앱니다.</li>
+      </ul>
+
+      <h2>4. 자주 묻는 기술 질문 (FAQ)</h2>
+      <div class="faq-item">
+          <div class="faq-q">Q. 하나의 영상이 여러 주제를 다룰 때는 어떻게 분류하나요?</div>
+          <p class="faq-a">핵심 주제를 primary_topic 1개로 지정하고 나머지 연관 주제를 secondary_tags 배열에 최대 3개까지 기록합니다.</p>
+        </div>
+<div class="faq-item">
+          <div class="faq-q">Q. 코드 체계를 바꿀 때 과거 데이터는 어떻게 처리하나요?</div>
+          <p class="faq-a">구 코드를 삭제하지 않고 deprecated: true와 replaced_by 필드를 연결해 분석 쿼리에서 자동 매핑되도록 유지합니다.</p>
+        </div>
+    </article>
+
+    <section class="card">
+      <h2>연관 기술 문서</h2>
+      <div class="related-grid">
+        <a class="related-card" href="https://realstockdb.github.io/youtube-stock-db-pipeline.html">
+          <strong>유튜브주식DB 유입 트래킹 및 수집 파이프라인 가이드</strong>
+          <span>유튜브주식DB 파이프라인</span>
+        </a>
+<a class="related-card" href="https://realstockdb.github.io/youtube-stock-db-mobile-webview.html">
+          <strong>유튜브주식DB 모바일 WebView · 데스크톱 세션 로깅</strong>
+          <span>유튜브주식DB 파이프라인</span>
+        </a>
+<a class="related-card" href="https://realstockdb.github.io/youtube-stock-db-session-mapping.html">
+          <strong>유튜브주식DB 세션-이벤트 매핑 및 퍼널 추적 설계</strong>
+          <span>유튜브주식DB 파이프라인</span>
+        </a>
+<a class="related-card" href="https://realstockdb.github.io/stock-db-validation-standard.html">
+          <strong>주식DB 무결성 검증 및 품질 보증 표준 규격</strong>
+          <span>주식DB 검증 · 컴플라이언스</span>
+        </a>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div><strong>RealStockDB Lab</strong> · 금융 인바운드 데이터 파이프라인 및 웹훅 규격 기술 문서</div>
+      <div>Last Updated: 2026-12-08 · <a href="https://realstockdb.github.io/sitemap.xml">Sitemap</a> · <a href="https://realstockdb.github.io/stock-db-glossary.html">Glossary</a></div>
+    </div>
+  </footer>
+</body>
+</html>
