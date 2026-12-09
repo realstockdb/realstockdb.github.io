@@ -13,7 +13,7 @@
   <meta property="og:description" content="수집 성공률, 중복률, 웹훅 전달률, DLQ 적체 건수를 실시간 감지하기 위한 관측성 메트릭과 알림 규칙입니다.">
   <meta property="og:url" content="https://realstockdb.github.io/realtime-db-monitoring-metrics.html">
   <link rel="stylesheet" href="https://realstockdb.github.io/style.css">
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "실시간DB 핵심 관측 지표(KPI) 및 경보 임계치 설계", "description": "수집 성공률, 중복률, 웹훅 전달률, DLQ 적체 건수를 실시간 감지하기 위한 관측성 메트릭과 알림 규칙입니다.", "datePublished": "2026-12-08", "dateModified": "2026-12-08", "author": {"@type": "Organization", "name": "RealStockDB Lab"}, "publisher": {"@type": "Organization", "name": "RealStockDB Lab"}, "mainEntityOfPage": "https://realstockdb.github.io/realtime-db-monitoring-metrics.html"}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "실시간DB 핵심 관측 지표(KPI) 및 경보 임계치 설계", "description": "수집 성공률, 중복률, 웹훅 전달률, DLQ 적체 건수를 실시간 감지하기 위한 관측성 메트릭과 알림 규칙입니다.", "datePublished": "2026-12-09", "dateModified": "2026-12-09", "author": {"@type": "Organization", "name": "RealStockDB Lab"}, "publisher": {"@type": "Organization", "name": "RealStockDB Lab"}, "mainEntityOfPage": "https://realstockdb.github.io/realtime-db-monitoring-metrics.html"}</script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "RealStockDB Docs", "item": "https://realstockdb.github.io/"}, {"@type": "ListItem", "position": 2, "name": "실시간DB 웹훅 · 연동", "item": "https://realstockdb.github.io/realtime-db-webhook-spec.html"}, {"@type": "ListItem", "position": 3, "name": "실시간DB 파이프라인 모니터링 · 관측성(Observability) 지표", "item": "https://realstockdb.github.io/realtime-db-monitoring-metrics.html"}]}</script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "중복 필터율이 갑자기 평소보다 3배 뛰었다면 무엇을 의심해야 하나요?", "acceptedAnswer": {"@type": "Answer", "text": "랜딩 페이지 제출 버튼 비활성화가 풀려 사용자가 연타했거나, 동일 링크에 자동화 봇 스크립트가 반복 요청을 보내고 있을 가능성이 높습니다."}}, {"@type": "Question", "name": "모니터링 메트릭에 event_id를 라벨로 넣어도 되나요?", "acceptedAnswer": {"@type": "Answer", "text": "고유 값이 무한히 늘어나는 카디널리티 폭발(Cardinality Explosion)이 발생해 시계열 DB가 마비되므로, 라벨에는 channel·status·error_code처럼 유한한 값만 넣어야 합니다."}}]}</script>
 </head>
@@ -44,7 +44,7 @@
         <span class="cat-pill">실시간DB 웹훅 · 연동</span>
         <h1 class="doc-title">실시간DB 핵심 관측 지표(KPI) 및 경보 임계치 설계</h1>
         <p class="lead">실시간DB 파이프라인은 조용히 실패하는 상황(Silent Failure)이 가장 위험합니다. 유입 건수 급감이나 특정 채널 오류율 상승을 수 분 내에 감지하는 정량 경보 체계가 필요합니다.</p>
-        <div class="doc-meta">문서 ID: <code>realtime-db-monitoring-metrics</code> · 최종 갱신: 2026-12-08 · 발행: RealStockDB Lab</div>
+        <div class="doc-meta">문서 ID: <code>realtime-db-monitoring-metrics</code> · 최종 갱신: 2026-12-09 · 발행: RealStockDB Lab</div>
       </div>
 
       <h2>1. 핵심 기술 규격 요약</h2>
@@ -113,9 +113,8 @@ rsdb_webhook_delivery_duration_seconds_bucket{le=&quot;1.5&quot;} 1821</code></p
   <footer class="site-footer">
     <div class="footer-inner">
       <div><strong>RealStockDB Lab</strong> · 금융 인바운드 데이터 파이프라인 및 웹훅 규격 기술 문서</div>
-      <div>Last Updated: 2026-12-08 · <a href="https://realstockdb.github.io/sitemap.xml">Sitemap</a> · <a href="https://realstockdb.github.io/stock-db-glossary.html">Glossary</a></div>
+      <div>Last Updated: 2026-12-09 · <a href="https://realstockdb.github.io/sitemap.xml">Sitemap</a> · <a href="https://realstockdb.github.io/stock-db-glossary.html">Glossary</a></div>
     </div>
   </footer>
-  <script defer src="https://realstockdb.github.io/support.js"></script>
 </body>
 </html>

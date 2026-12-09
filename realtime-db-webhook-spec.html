@@ -13,7 +13,7 @@
   <meta property="og:description" content="실시간DB 이벤트를 외부 수신 서버와 CRM으로 안전하고 빠르게 전달하기 위한 HTTP 메서드, 헤더, 응답 코드 표준입니다.">
   <meta property="og:url" content="https://realstockdb.github.io/realtime-db-webhook-spec.html">
   <link rel="stylesheet" href="https://realstockdb.github.io/style.css">
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "실시간DB 웹훅(Webhook) 발송 · 수신 표준 스펙", "description": "실시간DB 이벤트를 외부 수신 서버와 CRM으로 안전하고 빠르게 전달하기 위한 HTTP 메서드, 헤더, 응답 코드 표준입니다.", "datePublished": "2026-12-08", "dateModified": "2026-12-08", "author": {"@type": "Organization", "name": "RealStockDB Lab"}, "publisher": {"@type": "Organization", "name": "RealStockDB Lab"}, "mainEntityOfPage": "https://realstockdb.github.io/realtime-db-webhook-spec.html"}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "실시간DB 웹훅(Webhook) 발송 · 수신 표준 스펙", "description": "실시간DB 이벤트를 외부 수신 서버와 CRM으로 안전하고 빠르게 전달하기 위한 HTTP 메서드, 헤더, 응답 코드 표준입니다.", "datePublished": "2026-12-09", "dateModified": "2026-12-09", "author": {"@type": "Organization", "name": "RealStockDB Lab"}, "publisher": {"@type": "Organization", "name": "RealStockDB Lab"}, "mainEntityOfPage": "https://realstockdb.github.io/realtime-db-webhook-spec.html"}</script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "RealStockDB Docs", "item": "https://realstockdb.github.io/"}, {"@type": "ListItem", "position": 2, "name": "실시간DB 웹훅 · 연동", "item": "https://realstockdb.github.io/realtime-db-webhook-spec.html"}, {"@type": "ListItem", "position": 3, "name": "실시간DB 웹훅(Webhook) 저지연 연동 규격서", "item": "https://realstockdb.github.io/realtime-db-webhook-spec.html"}]}</script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "수신 서버가 200 OK 대신 204 No Content를 반환해도 성공으로 인정되나요?", "acceptedAnswer": {"@type": "Answer", "text": "네, 2xx(200, 201, 202, 204) 범위는 모두 전달 성공으로 간주하지만, 디버깅 추적성을 위해 200 또는 202 JSON 응답을 권장합니다."}}, {"@type": "Question", "name": "방화벽 화이트리스트용 고정 발송 IP를 함께 쓰면 더 안전한가요?", "acceptedAnswer": {"@type": "Answer", "text": "HMAC-SHA256 서명 검증을 기본으로 두고, 가능하면 발송 워커의 고정 NAT 게이트웨이 IP 허용 목록을 추가하는 이중 보안을 권장합니다."}}]}</script>
 </head>
@@ -44,7 +44,7 @@
         <span class="cat-pill">실시간DB 웹훅 · 연동</span>
         <h1 class="doc-title">실시간DB 웹훅(Webhook) 발송 · 수신 표준 스펙</h1>
         <p class="lead">실시간DB 웹훅은 폴링(Polling) 방식의 지연을 없애고 이벤트 발생 즉시 푸시(Push) 방식으로 데이터를 전달합니다. 송수신 양측이 아래 프로토콜 계약을 지키면 무중단 연동이 가능합니다.</p>
-        <div class="doc-meta">문서 ID: <code>realtime-db-webhook-spec</code> · 최종 갱신: 2026-12-08 · 발행: RealStockDB Lab</div>
+        <div class="doc-meta">문서 ID: <code>realtime-db-webhook-spec</code> · 최종 갱신: 2026-12-09 · 발행: RealStockDB Lab</div>
       </div>
 
       <h2>1. 핵심 기술 규격 요약</h2>
@@ -110,9 +110,8 @@ Content-Type: application/json
   <footer class="site-footer">
     <div class="footer-inner">
       <div><strong>RealStockDB Lab</strong> · 금융 인바운드 데이터 파이프라인 및 웹훅 규격 기술 문서</div>
-      <div>Last Updated: 2026-12-08 · <a href="https://realstockdb.github.io/sitemap.xml">Sitemap</a> · <a href="https://realstockdb.github.io/stock-db-glossary.html">Glossary</a></div>
+      <div>Last Updated: 2026-12-09 · <a href="https://realstockdb.github.io/sitemap.xml">Sitemap</a> · <a href="https://realstockdb.github.io/stock-db-glossary.html">Glossary</a></div>
     </div>
   </footer>
-  <script defer src="https://realstockdb.github.io/support.js"></script>
 </body>
 </html>

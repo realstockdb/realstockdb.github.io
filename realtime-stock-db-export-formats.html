@@ -13,7 +13,7 @@
   <meta property="og:description" content="실시간 웹훅 외에 일일 대사(Reconciliation)와 백업에 사용하는 JSONL, CSV(UTF-8 BOM), REST 조회 API 스펙입니다.">
   <meta property="og:url" content="https://realstockdb.github.io/realtime-stock-db-export-formats.html">
   <link rel="stylesheet" href="https://realstockdb.github.io/style.css">
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "실시간주식DB 데이터 익스포트 포맷(JSONL · CSV · REST) 표준", "description": "실시간 웹훅 외에 일일 대사(Reconciliation)와 백업에 사용하는 JSONL, CSV(UTF-8 BOM), REST 조회 API 스펙입니다.", "datePublished": "2026-12-08", "dateModified": "2026-12-08", "author": {"@type": "Organization", "name": "RealStockDB Lab"}, "publisher": {"@type": "Organization", "name": "RealStockDB Lab"}, "mainEntityOfPage": "https://realstockdb.github.io/realtime-stock-db-export-formats.html"}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "실시간주식DB 데이터 익스포트 포맷(JSONL · CSV · REST) 표준", "description": "실시간 웹훅 외에 일일 대사(Reconciliation)와 백업에 사용하는 JSONL, CSV(UTF-8 BOM), REST 조회 API 스펙입니다.", "datePublished": "2026-12-09", "dateModified": "2026-12-09", "author": {"@type": "Organization", "name": "RealStockDB Lab"}, "publisher": {"@type": "Organization", "name": "RealStockDB Lab"}, "mainEntityOfPage": "https://realstockdb.github.io/realtime-stock-db-export-formats.html"}</script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "RealStockDB Docs", "item": "https://realstockdb.github.io/"}, {"@type": "ListItem", "position": 2, "name": "실시간주식DB 아키텍처", "item": "https://realstockdb.github.io/realtime-stock-db-architecture.html"}, {"@type": "ListItem", "position": 3, "name": "실시간주식DB 배치 내보내기(JSONL · CSV · API) 규격", "item": "https://realstockdb.github.io/realtime-stock-db-export-formats.html"}]}</script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "CSV 저장 시 일반 UTF-8 대신 UTF-8 BOM을 권장하는 이유는 무엇인가요?", "acceptedAnswer": {"@type": "Answer", "text": "윈도우 환경의 엑셀에서 일반 UTF-8 CSV를 바로 열면 한글이 깨지는 현상이 잦아 BOM 헤더를 포함해야 호환성이 보장됩니다."}}, {"@type": "Question", "name": "REST 조회 API에서 page=1, 2 같은 Offset 방식을 피하는 이유는 무엇인가요?", "acceptedAnswer": {"@type": "Answer", "text": "실시간으로 신규 레코드가 계속 쌓이는 환경에서는 Offset이 밀려 중복 조회되거나 누락되는 문제가 생기기 때문입니다."}}]}</script>
 </head>
@@ -44,7 +44,7 @@
         <span class="cat-pill">실시간주식DB 아키텍처</span>
         <h1 class="doc-title">실시간주식DB 데이터 익스포트 포맷(JSONL · CSV · REST) 표준</h1>
         <p class="lead">실시간 웹훅만으로 운영하면 간혹 네트워크 누락 건을 대조하기 어렵습니다. 하루 1회 정산용 배치 내보내기 규격을 함께 갖추면 웹훅 건수와 최종 적재 건수의 100% 정합성을 검증할 수 있습니다.</p>
-        <div class="doc-meta">문서 ID: <code>realtime-stock-db-export-formats</code> · 최종 갱신: 2026-12-08 · 발행: RealStockDB Lab</div>
+        <div class="doc-meta">문서 ID: <code>realtime-stock-db-export-formats</code> · 최종 갱신: 2026-12-09 · 발행: RealStockDB Lab</div>
       </div>
 
       <h2>1. 핵심 기술 규격 요약</h2>
@@ -109,9 +109,8 @@
   <footer class="site-footer">
     <div class="footer-inner">
       <div><strong>RealStockDB Lab</strong> · 금융 인바운드 데이터 파이프라인 및 웹훅 규격 기술 문서</div>
-      <div>Last Updated: 2026-12-08 · <a href="https://realstockdb.github.io/sitemap.xml">Sitemap</a> · <a href="https://realstockdb.github.io/stock-db-glossary.html">Glossary</a></div>
+      <div>Last Updated: 2026-12-09 · <a href="https://realstockdb.github.io/sitemap.xml">Sitemap</a> · <a href="https://realstockdb.github.io/stock-db-glossary.html">Glossary</a></div>
     </div>
   </footer>
-  <script defer src="https://realstockdb.github.io/support.js"></script>
 </body>
 </html>

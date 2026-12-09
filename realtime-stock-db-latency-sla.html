@@ -13,7 +13,7 @@
   <meta property="og:description" content="실시간주식DB 파이프라인의 P50, P95, P99 지연시간 지표 정의와 구간별 병목 진단 방법을 안내합니다.">
   <meta property="og:url" content="https://realstockdb.github.io/realtime-stock-db-latency-sla.html">
   <link rel="stylesheet" href="https://realstockdb.github.io/style.css">
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "실시간주식DB End-to-End 지연시간 측정 및 SLA 기준", "description": "실시간주식DB 파이프라인의 P50, P95, P99 지연시간 지표 정의와 구간별 병목 진단 방법을 안내합니다.", "datePublished": "2026-12-08", "dateModified": "2026-12-08", "author": {"@type": "Organization", "name": "RealStockDB Lab"}, "publisher": {"@type": "Organization", "name": "RealStockDB Lab"}, "mainEntityOfPage": "https://realstockdb.github.io/realtime-stock-db-latency-sla.html"}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "실시간주식DB End-to-End 지연시간 측정 및 SLA 기준", "description": "실시간주식DB 파이프라인의 P50, P95, P99 지연시간 지표 정의와 구간별 병목 진단 방법을 안내합니다.", "datePublished": "2026-12-09", "dateModified": "2026-12-09", "author": {"@type": "Organization", "name": "RealStockDB Lab"}, "publisher": {"@type": "Organization", "name": "RealStockDB Lab"}, "mainEntityOfPage": "https://realstockdb.github.io/realtime-stock-db-latency-sla.html"}</script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "RealStockDB Docs", "item": "https://realstockdb.github.io/"}, {"@type": "ListItem", "position": 2, "name": "실시간주식DB 아키텍처", "item": "https://realstockdb.github.io/realtime-stock-db-architecture.html"}, {"@type": "ListItem", "position": 3, "name": "실시간주식DB 지연시간(Latency) SLA 측정 기준", "item": "https://realstockdb.github.io/realtime-stock-db-latency-sla.html"}]}</script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "전달 지연이 갑자기 3초 이상 치솟을 때 가장 먼저 확인할 구간은 어디인가요?", "acceptedAnswer": {"@type": "Answer", "text": "queue_wait와 webhook_rtt를 분리해 확인하면 내부 큐 적체인지 외부 수신 서버 응답 지연인지 10초 안에 구분할 수 있습니다."}}, {"@type": "Question", "name": "타임아웃을 15초 이상으로 길게 잡으면 안 되나요?", "acceptedAnswer": {"@type": "Answer", "text": "수신 서버가 멈췄을 때 워커 스레드가 모두 점유되어 정상 이벤트까지 연쇄 지연되므로 5초 이내 타임아웃 후 비동기 재시도로 넘기는 것이 안전합니다."}}]}</script>
 </head>
@@ -44,7 +44,7 @@
         <span class="cat-pill">실시간주식DB 아키텍처</span>
         <h1 class="doc-title">실시간주식DB End-to-End 지연시간 측정 및 SLA 기준</h1>
         <p class="lead">실시간주식DB의 핵심 품질 지표는 평균 응답 속도가 아닌 백분위 지연시간(P95 · P99)입니다. 피크 시간대에도 일관된 전송 속도를 유지하려면 구간별 타임스탬프를 분리 계측해야 합니다.</p>
-        <div class="doc-meta">문서 ID: <code>realtime-stock-db-latency-sla</code> · 최종 갱신: 2026-12-08 · 발행: RealStockDB Lab</div>
+        <div class="doc-meta">문서 ID: <code>realtime-stock-db-latency-sla</code> · 최종 갱신: 2026-12-09 · 발행: RealStockDB Lab</div>
       </div>
 
       <h2>1. 핵심 기술 규격 요약</h2>
@@ -118,9 +118,8 @@
   <footer class="site-footer">
     <div class="footer-inner">
       <div><strong>RealStockDB Lab</strong> · 금융 인바운드 데이터 파이프라인 및 웹훅 규격 기술 문서</div>
-      <div>Last Updated: 2026-12-08 · <a href="https://realstockdb.github.io/sitemap.xml">Sitemap</a> · <a href="https://realstockdb.github.io/stock-db-glossary.html">Glossary</a></div>
+      <div>Last Updated: 2026-12-09 · <a href="https://realstockdb.github.io/sitemap.xml">Sitemap</a> · <a href="https://realstockdb.github.io/stock-db-glossary.html">Glossary</a></div>
     </div>
   </footer>
-  <script defer src="https://realstockdb.github.io/support.js"></script>
 </body>
 </html>

@@ -13,7 +13,7 @@
   <meta property="og:description" content="수신 서버 5xx 오류나 네트워크 단절 시 데이터 유실을 막는 재시도 스케줄과 Dead Letter Queue 재처리 절차입니다.">
   <meta property="og:url" content="https://realstockdb.github.io/realtime-stock-db-retry-dlq.html">
   <link rel="stylesheet" href="https://realstockdb.github.io/style.css">
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "실시간주식DB 장애 대응: 지수 백오프 재시도와 DLQ 운영", "description": "수신 서버 5xx 오류나 네트워크 단절 시 데이터 유실을 막는 재시도 스케줄과 Dead Letter Queue 재처리 절차입니다.", "datePublished": "2026-12-08", "dateModified": "2026-12-08", "author": {"@type": "Organization", "name": "RealStockDB Lab"}, "publisher": {"@type": "Organization", "name": "RealStockDB Lab"}, "mainEntityOfPage": "https://realstockdb.github.io/realtime-stock-db-retry-dlq.html"}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "실시간주식DB 장애 대응: 지수 백오프 재시도와 DLQ 운영", "description": "수신 서버 5xx 오류나 네트워크 단절 시 데이터 유실을 막는 재시도 스케줄과 Dead Letter Queue 재처리 절차입니다.", "datePublished": "2026-12-09", "dateModified": "2026-12-09", "author": {"@type": "Organization", "name": "RealStockDB Lab"}, "publisher": {"@type": "Organization", "name": "RealStockDB Lab"}, "mainEntityOfPage": "https://realstockdb.github.io/realtime-stock-db-retry-dlq.html"}</script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "RealStockDB Docs", "item": "https://realstockdb.github.io/"}, {"@type": "ListItem", "position": 2, "name": "실시간주식DB 아키텍처", "item": "https://realstockdb.github.io/realtime-stock-db-architecture.html"}, {"@type": "ListItem", "position": 3, "name": "실시간주식DB 지수 백오프 재시도 및 DLQ 복구 정책", "item": "https://realstockdb.github.io/realtime-stock-db-retry-dlq.html"}]}</script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "HTTP 400 오류를 재시도에서 제외하는 이유는 무엇인가요?", "acceptedAnswer": {"@type": "Answer", "text": "400 Bad Request는 페이로드 스키마 불일치 등 영구적 요청 오류이므로 반복 전송해도 성공할 수 없고 큐 자원만 소모합니다."}}, {"@type": "Question", "name": "DLQ에 쌓인 이벤트를 한꺼번에 재전송해도 안전한가요?", "acceptedAnswer": {"@type": "Answer", "text": "수신 서버 보호를 위해 초당 10~20건 수준으로 스로틀링(Throttling)을 걸어 순차 리플레이하는 것이 표준입니다."}}]}</script>
 </head>
@@ -44,7 +44,7 @@
         <span class="cat-pill">실시간주식DB 아키텍처</span>
         <h1 class="doc-title">실시간주식DB 장애 대응: 지수 백오프 재시도와 DLQ 운영</h1>
         <p class="lead">실시간주식DB 연동에서 일시적 네트워크 단절은 피할 수 없는 일상 변수입니다. 무작정 즉시 재시도하면 장애 서버에 부하를 가중시키므로 지터(Jitter)가 포함된 지수 백오프 정책을 적용합니다.</p>
-        <div class="doc-meta">문서 ID: <code>realtime-stock-db-retry-dlq</code> · 최종 갱신: 2026-12-08 · 발행: RealStockDB Lab</div>
+        <div class="doc-meta">문서 ID: <code>realtime-stock-db-retry-dlq</code> · 최종 갱신: 2026-12-09 · 발행: RealStockDB Lab</div>
       </div>
 
       <h2>1. 핵심 기술 규격 요약</h2>
@@ -115,9 +115,8 @@
   <footer class="site-footer">
     <div class="footer-inner">
       <div><strong>RealStockDB Lab</strong> · 금융 인바운드 데이터 파이프라인 및 웹훅 규격 기술 문서</div>
-      <div>Last Updated: 2026-12-08 · <a href="https://realstockdb.github.io/sitemap.xml">Sitemap</a> · <a href="https://realstockdb.github.io/stock-db-glossary.html">Glossary</a></div>
+      <div>Last Updated: 2026-12-09 · <a href="https://realstockdb.github.io/sitemap.xml">Sitemap</a> · <a href="https://realstockdb.github.io/stock-db-glossary.html">Glossary</a></div>
     </div>
   </footer>
-  <script defer src="https://realstockdb.github.io/support.js"></script>
 </body>
 </html>

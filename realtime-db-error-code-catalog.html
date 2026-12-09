@@ -13,7 +13,7 @@
   <meta property="og:description" content="연동 개발자가 오류 원인을 즉시 파악하고 자동 분기할 수 있는 표준 HTTP 상태 코드 및 애플리케이션 오류 코드 목록입니다.">
   <meta property="og:url" content="https://realstockdb.github.io/realtime-db-error-code-catalog.html">
   <link rel="stylesheet" href="https://realstockdb.github.io/style.css">
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "실시간DB 표준 HTTP 상태 코드 및 오류 코드 사전", "description": "연동 개발자가 오류 원인을 즉시 파악하고 자동 분기할 수 있는 표준 HTTP 상태 코드 및 애플리케이션 오류 코드 목록입니다.", "datePublished": "2026-12-08", "dateModified": "2026-12-08", "author": {"@type": "Organization", "name": "RealStockDB Lab"}, "publisher": {"@type": "Organization", "name": "RealStockDB Lab"}, "mainEntityOfPage": "https://realstockdb.github.io/realtime-db-error-code-catalog.html"}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "실시간DB 표준 HTTP 상태 코드 및 오류 코드 사전", "description": "연동 개발자가 오류 원인을 즉시 파악하고 자동 분기할 수 있는 표준 HTTP 상태 코드 및 애플리케이션 오류 코드 목록입니다.", "datePublished": "2026-12-09", "dateModified": "2026-12-09", "author": {"@type": "Organization", "name": "RealStockDB Lab"}, "publisher": {"@type": "Organization", "name": "RealStockDB Lab"}, "mainEntityOfPage": "https://realstockdb.github.io/realtime-db-error-code-catalog.html"}</script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "RealStockDB Docs", "item": "https://realstockdb.github.io/"}, {"@type": "ListItem", "position": 2, "name": "실시간DB 웹훅 · 연동", "item": "https://realstockdb.github.io/realtime-db-webhook-spec.html"}, {"@type": "ListItem", "position": 3, "name": "실시간DB API · 웹훅 상태 코드 및 오류 카탈로그", "item": "https://realstockdb.github.io/realtime-db-error-code-catalog.html"}]}</script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "400 Bad Request와 422 Unprocessable Entity는 어떻게 구분해 쓰나요?", "acceptedAnswer": {"@type": "Answer", "text": "JSON 문법 자체가 깨져 파싱이 안 되면 400, JSON 문법은 정상이지만 필수 필드 누락이나 값 범위 위반이면 422를 반환합니다."}}, {"@type": "Question", "name": "일시적 DB 락(Lock) 타임아웃이 발생하면 어떤 상태 코드를 내려줘야 하나요?", "acceptedAnswer": {"@type": "Answer", "text": "클라이언트가 재시도할 수 있도록 503 Service Unavailable과 Retry-After 헤더를 반환하는 것이 표준입니다."}}]}</script>
 </head>
@@ -44,7 +44,7 @@
         <span class="cat-pill">실시간DB 웹훅 · 연동</span>
         <h1 class="doc-title">실시간DB 표준 HTTP 상태 코드 및 오류 코드 사전</h1>
         <p class="lead">실시간DB 연동 장애의 절반 이상은 모호한 500 오류 메시지에서 비롯됩니다. 기계가 자동 판별할 수 있는 고정 error_code와 사람이 읽을 수 있는 detail을 일관된 형식으로 반환해야 합니다.</p>
-        <div class="doc-meta">문서 ID: <code>realtime-db-error-code-catalog</code> · 최종 갱신: 2026-12-08 · 발행: RealStockDB Lab</div>
+        <div class="doc-meta">문서 ID: <code>realtime-db-error-code-catalog</code> · 최종 갱신: 2026-12-09 · 발행: RealStockDB Lab</div>
       </div>
 
       <h2>1. 핵심 기술 규격 요약</h2>
@@ -114,9 +114,8 @@
   <footer class="site-footer">
     <div class="footer-inner">
       <div><strong>RealStockDB Lab</strong> · 금융 인바운드 데이터 파이프라인 및 웹훅 규격 기술 문서</div>
-      <div>Last Updated: 2026-12-08 · <a href="https://realstockdb.github.io/sitemap.xml">Sitemap</a> · <a href="https://realstockdb.github.io/stock-db-glossary.html">Glossary</a></div>
+      <div>Last Updated: 2026-12-09 · <a href="https://realstockdb.github.io/sitemap.xml">Sitemap</a> · <a href="https://realstockdb.github.io/stock-db-glossary.html">Glossary</a></div>
     </div>
   </footer>
-  <script defer src="https://realstockdb.github.io/support.js"></script>
 </body>
 </html>

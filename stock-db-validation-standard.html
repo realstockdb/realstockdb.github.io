@@ -13,7 +13,7 @@
   <meta property="og:description" content="인바운드 주식DB의 포맷 정확도, 중복 여부, 동의 증적, 유입 컨텍스트를 자동 판별하는 4단계 검증 파이프라인 규격입니다.">
   <meta property="og:url" content="https://realstockdb.github.io/stock-db-validation-standard.html">
   <link rel="stylesheet" href="https://realstockdb.github.io/style.css">
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "주식DB 4단계 무결성 검증 및 품질 보증(QA) 프레임워크", "description": "인바운드 주식DB의 포맷 정확도, 중복 여부, 동의 증적, 유입 컨텍스트를 자동 판별하는 4단계 검증 파이프라인 규격입니다.", "datePublished": "2026-12-08", "dateModified": "2026-12-08", "author": {"@type": "Organization", "name": "RealStockDB Lab"}, "publisher": {"@type": "Organization", "name": "RealStockDB Lab"}, "mainEntityOfPage": "https://realstockdb.github.io/stock-db-validation-standard.html"}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "주식DB 4단계 무결성 검증 및 품질 보증(QA) 프레임워크", "description": "인바운드 주식DB의 포맷 정확도, 중복 여부, 동의 증적, 유입 컨텍스트를 자동 판별하는 4단계 검증 파이프라인 규격입니다.", "datePublished": "2026-12-09", "dateModified": "2026-12-09", "author": {"@type": "Organization", "name": "RealStockDB Lab"}, "publisher": {"@type": "Organization", "name": "RealStockDB Lab"}, "mainEntityOfPage": "https://realstockdb.github.io/stock-db-validation-standard.html"}</script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "RealStockDB Docs", "item": "https://realstockdb.github.io/"}, {"@type": "ListItem", "position": 2, "name": "주식DB 검증 · 컴플라이언스", "item": "https://realstockdb.github.io/stock-db-validation-standard.html"}, {"@type": "ListItem", "position": 3, "name": "주식DB 무결성 검증 및 품질 보증 표준 규격", "item": "https://realstockdb.github.io/stock-db-validation-standard.html"}]}</script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "품질 등급(A/B/C)은 어떤 용도로 활용하나요?", "acceptedAnswer": {"@type": "Answer", "text": "수신 측 CRM이 모든 유효 건을 적재하되, 응답 우선순위나 검수 워크플로우를 등급별로 자동 분기할 때 기준으로 사용합니다."}}, {"@type": "Question", "name": "중복으로 판정된 주식DB는 무조건 버려야 하나요?", "acceptedAnswer": {"@type": "Answer", "text": "정책에 따라 24시간 내 중복은 오클릭으로 간주해 차단하고, 30일 이후 재유입은 '재관심(re_engaged)' 플래그를 붙여 별도 분류하는 유연한 운영이 가능합니다."}}]}</script>
 </head>
@@ -44,7 +44,7 @@
         <span class="cat-pill">주식DB 검증 · 컴플라이언스</span>
         <h1 class="doc-title">주식DB 4단계 무결성 검증 및 품질 보증(QA) 프레임워크</h1>
         <p class="lead">주식DB 운영 효율은 수집 총량보다 유효 검증 비율(Valid Rate)에 좌우됩니다. 모든 레코드가 전달 전에 동일한 4단계 자동 검증 게이트를 통과하도록 설계해야 수신 측 처리 비용을 크게 낮출 수 있습니다.</p>
-        <div class="doc-meta">문서 ID: <code>stock-db-validation-standard</code> · 최종 갱신: 2026-12-08 · 발행: RealStockDB Lab</div>
+        <div class="doc-meta">문서 ID: <code>stock-db-validation-standard</code> · 최종 갱신: 2026-12-09 · 발행: RealStockDB Lab</div>
       </div>
 
       <h2>1. 핵심 기술 규격 요약</h2>
@@ -113,9 +113,8 @@
   <footer class="site-footer">
     <div class="footer-inner">
       <div><strong>RealStockDB Lab</strong> · 금융 인바운드 데이터 파이프라인 및 웹훅 규격 기술 문서</div>
-      <div>Last Updated: 2026-12-08 · <a href="https://realstockdb.github.io/sitemap.xml">Sitemap</a> · <a href="https://realstockdb.github.io/stock-db-glossary.html">Glossary</a></div>
+      <div>Last Updated: 2026-12-09 · <a href="https://realstockdb.github.io/sitemap.xml">Sitemap</a> · <a href="https://realstockdb.github.io/stock-db-glossary.html">Glossary</a></div>
     </div>
   </footer>
-  <script defer src="https://realstockdb.github.io/support.js"></script>
 </body>
 </html>

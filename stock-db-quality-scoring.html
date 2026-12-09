@@ -13,7 +13,7 @@
   <meta property="og:description" content="유입 출처 완성도, 체류 시간, 검증 통과 여부, 토픽 명확도를 종합해 주식DB 레코드별 품질 점수를 계산하는 모델입니다.">
   <meta property="og:url" content="https://realstockdb.github.io/stock-db-quality-scoring.html">
   <link rel="stylesheet" href="https://realstockdb.github.io/style.css">
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "주식DB 자동 품질 점수(0~100) 산정 기준 및 등급표", "description": "유입 출처 완성도, 체류 시간, 검증 통과 여부, 토픽 명확도를 종합해 주식DB 레코드별 품질 점수를 계산하는 모델입니다.", "datePublished": "2026-12-08", "dateModified": "2026-12-08", "author": {"@type": "Organization", "name": "RealStockDB Lab"}, "publisher": {"@type": "Organization", "name": "RealStockDB Lab"}, "mainEntityOfPage": "https://realstockdb.github.io/stock-db-quality-scoring.html"}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "주식DB 자동 품질 점수(0~100) 산정 기준 및 등급표", "description": "유입 출처 완성도, 체류 시간, 검증 통과 여부, 토픽 명확도를 종합해 주식DB 레코드별 품질 점수를 계산하는 모델입니다.", "datePublished": "2026-12-09", "dateModified": "2026-12-09", "author": {"@type": "Organization", "name": "RealStockDB Lab"}, "publisher": {"@type": "Organization", "name": "RealStockDB Lab"}, "mainEntityOfPage": "https://realstockdb.github.io/stock-db-quality-scoring.html"}</script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "RealStockDB Docs", "item": "https://realstockdb.github.io/"}, {"@type": "ListItem", "position": 2, "name": "주식DB 검증 · 컴플라이언스", "item": "https://realstockdb.github.io/stock-db-validation-standard.html"}, {"@type": "ListItem", "position": 3, "name": "주식DB 데이터 품질 점수(Quality Scoring) 산정 모델", "item": "https://realstockdb.github.io/stock-db-quality-scoring.html"}]}</script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "UTM 파라미터가 없는 직접 유입은 무조건 저품질(C등급)이 되나요?", "acceptedAnswer": {"@type": "Answer", "text": "아닙니다. 필수 검증(40) + 충분한 체류(15) + 주제 선택(15) + 정상 환경(15)을 만족하면 UTM이 없어도 75~85점(B~A등급)을 받습니다."}}, {"@type": "Question", "name": "품질 점수를 기준으로 특정 레코드를 아예 누락시킬 위험은 없나요?", "acceptedAnswer": {"@type": "Answer", "text": "40점 미만(명백한 봇·비정상 패턴)만 격리하고 40점 이상은 모두 등급 태그와 함께 정상 전달하므로 정상 유입 손실 위험이 거의 없습니다."}}]}</script>
 </head>
@@ -44,7 +44,7 @@
         <span class="cat-pill">주식DB 검증 · 컴플라이언스</span>
         <h1 class="doc-title">주식DB 자동 품질 점수(0~100) 산정 기준 및 등급표</h1>
         <p class="lead">검증을 통과한 주식DB라도 유입 맥락과 사용자 행동 신호에 따라 정보 완성도 차이가 큽니다. 객관적인 100점 만점 스코어링 모델을 적용하면 채널별 품질 비교가 수치로 명확해집니다.</p>
-        <div class="doc-meta">문서 ID: <code>stock-db-quality-scoring</code> · 최종 갱신: 2026-12-08 · 발행: RealStockDB Lab</div>
+        <div class="doc-meta">문서 ID: <code>stock-db-quality-scoring</code> · 최종 갱신: 2026-12-09 · 발행: RealStockDB Lab</div>
       </div>
 
       <h2>1. 핵심 기술 규격 요약</h2>
@@ -120,9 +120,8 @@
   <footer class="site-footer">
     <div class="footer-inner">
       <div><strong>RealStockDB Lab</strong> · 금융 인바운드 데이터 파이프라인 및 웹훅 규격 기술 문서</div>
-      <div>Last Updated: 2026-12-08 · <a href="https://realstockdb.github.io/sitemap.xml">Sitemap</a> · <a href="https://realstockdb.github.io/stock-db-glossary.html">Glossary</a></div>
+      <div>Last Updated: 2026-12-09 · <a href="https://realstockdb.github.io/sitemap.xml">Sitemap</a> · <a href="https://realstockdb.github.io/stock-db-glossary.html">Glossary</a></div>
     </div>
   </footer>
-  <script defer src="https://realstockdb.github.io/support.js"></script>
 </body>
 </html>

@@ -13,7 +13,7 @@
   <meta property="og:description" content="실시간주식DB, 유튜브주식DB, 실시간DB 웹훅 구축 과정에서 자주 발생하는 서명 오류, 타임아웃, 중복 이슈 해결법을 정리했습니다.">
   <meta property="og:url" content="https://realstockdb.github.io/stock-db-technical-faq.html">
   <link rel="stylesheet" href="https://realstockdb.github.io/style.css">
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "RealStockDB 연동 기술 FAQ 및 장애 트러블슈팅 가이드", "description": "실시간주식DB, 유튜브주식DB, 실시간DB 웹훅 구축 과정에서 자주 발생하는 서명 오류, 타임아웃, 중복 이슈 해결법을 정리했습니다.", "datePublished": "2026-12-08", "dateModified": "2026-12-08", "author": {"@type": "Organization", "name": "RealStockDB Lab"}, "publisher": {"@type": "Organization", "name": "RealStockDB Lab"}, "mainEntityOfPage": "https://realstockdb.github.io/stock-db-technical-faq.html"}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "RealStockDB 연동 기술 FAQ 및 장애 트러블슈팅 가이드", "description": "실시간주식DB, 유튜브주식DB, 실시간DB 웹훅 구축 과정에서 자주 발생하는 서명 오류, 타임아웃, 중복 이슈 해결법을 정리했습니다.", "datePublished": "2026-12-09", "dateModified": "2026-12-09", "author": {"@type": "Organization", "name": "RealStockDB Lab"}, "publisher": {"@type": "Organization", "name": "RealStockDB Lab"}, "mainEntityOfPage": "https://realstockdb.github.io/stock-db-technical-faq.html"}</script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "RealStockDB Docs", "item": "https://realstockdb.github.io/"}, {"@type": "ListItem", "position": 2, "name": "주식DB 검증 · 컴플라이언스", "item": "https://realstockdb.github.io/stock-db-validation-standard.html"}, {"@type": "ListItem", "position": 3, "name": "실시간주식DB · 유튜브주식DB 연동 기술 FAQ 및 트러블슈팅", "item": "https://realstockdb.github.io/stock-db-technical-faq.html"}]}</script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "웹훅 발송 서버와 수신 서버의 프로그래밍 언어가 달라도 연동되나요?", "acceptedAnswer": {"@type": "Answer", "text": "네, 표준 HTTPS JSON과 HMAC-SHA256 규격만 준수하면 Python, Node.js, Java, Go, PHP 등 어떤 스택에서도 동일하게 연동됩니다."}}, {"@type": "Question", "name": "일일 트래픽이 적은 초기 단계에도 비동기 큐와 DLQ를 구축해야 하나요?", "acceptedAnswer": {"@type": "Answer", "text": "트래픽 규모와 무관하게 수신 서버 점검이나 일시적 네트워크 순단은 항상 발생하므로 경량 큐와 DLQ를 처음부터 넣는 것이 장기 운영 비용을 크게 줄여줍니다."}}]}</script>
 </head>
@@ -44,7 +44,7 @@
         <span class="cat-pill">주식DB 검증 · 컴플라이언스</span>
         <h1 class="doc-title">RealStockDB 연동 기술 FAQ 및 장애 트러블슈팅 가이드</h1>
         <p class="lead">실제 파이프라인 구축과 초기 연동 점검 단계에서 가장 빈번하게 보고되는 6가지 기술 이슈와 즉시 확인 가능한 진단 체크포인트를 정리했습니다.</p>
-        <div class="doc-meta">문서 ID: <code>stock-db-technical-faq</code> · 최종 갱신: 2026-12-08 · 발행: RealStockDB Lab</div>
+        <div class="doc-meta">문서 ID: <code>stock-db-technical-faq</code> · 최종 갱신: 2026-12-09 · 발행: RealStockDB Lab</div>
       </div>
 
       <h2>1. 핵심 기술 규격 요약</h2>
@@ -107,9 +107,8 @@
   <footer class="site-footer">
     <div class="footer-inner">
       <div><strong>RealStockDB Lab</strong> · 금융 인바운드 데이터 파이프라인 및 웹훅 규격 기술 문서</div>
-      <div>Last Updated: 2026-12-08 · <a href="https://realstockdb.github.io/sitemap.xml">Sitemap</a> · <a href="https://realstockdb.github.io/stock-db-glossary.html">Glossary</a></div>
+      <div>Last Updated: 2026-12-09 · <a href="https://realstockdb.github.io/sitemap.xml">Sitemap</a> · <a href="https://realstockdb.github.io/stock-db-glossary.html">Glossary</a></div>
     </div>
   </footer>
-  <script defer src="https://realstockdb.github.io/support.js"></script>
 </body>
 </html>

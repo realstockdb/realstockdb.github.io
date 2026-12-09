@@ -13,7 +13,7 @@
   <meta property="og:description" content="표준 실시간DB 웹훅 페이로드를 각 CRM 벤더의 REST API 규격으로 변환·매핑하는 어댑터 계층 설계 패턴입니다.">
   <meta property="og:url" content="https://realstockdb.github.io/realtime-db-crm-rest-integration.html">
   <link rel="stylesheet" href="https://realstockdb.github.io/style.css">
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "실시간DB 외부 CRM 연동 어댑터 아키텍처", "description": "표준 실시간DB 웹훅 페이로드를 각 CRM 벤더의 REST API 규격으로 변환·매핑하는 어댑터 계층 설계 패턴입니다.", "datePublished": "2026-12-08", "dateModified": "2026-12-08", "author": {"@type": "Organization", "name": "RealStockDB Lab"}, "publisher": {"@type": "Organization", "name": "RealStockDB Lab"}, "mainEntityOfPage": "https://realstockdb.github.io/realtime-db-crm-rest-integration.html"}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "실시간DB 외부 CRM 연동 어댑터 아키텍처", "description": "표준 실시간DB 웹훅 페이로드를 각 CRM 벤더의 REST API 규격으로 변환·매핑하는 어댑터 계층 설계 패턴입니다.", "datePublished": "2026-12-09", "dateModified": "2026-12-09", "author": {"@type": "Organization", "name": "RealStockDB Lab"}, "publisher": {"@type": "Organization", "name": "RealStockDB Lab"}, "mainEntityOfPage": "https://realstockdb.github.io/realtime-db-crm-rest-integration.html"}</script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "RealStockDB Docs", "item": "https://realstockdb.github.io/"}, {"@type": "ListItem", "position": 2, "name": "실시간DB 웹훅 · 연동", "item": "https://realstockdb.github.io/realtime-db-webhook-spec.html"}, {"@type": "ListItem", "position": 3, "name": "실시간DB 사내 CRM · ERP REST API 연동 가이드", "item": "https://realstockdb.github.io/realtime-db-crm-rest-integration.html"}]}</script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "CRM 두 곳에 동시에 같은 실시간DB를 분배할 수 있나요?", "acceptedAnswer": {"@type": "Answer", "text": "네, Fan-out(Pub/Sub) 패턴을 적용하면 하나의 검증된 이벤트를 서로 다른 어댑터 큐로 독립 복사해 한쪽 장애가 다른 쪽에 영향을 주지 않게 구성할 수 있습니다."}}, {"@type": "Question", "name": "어댑터에서 필드 매핑 오류가 나면 어떻게 처리하나요?", "acceptedAnswer": {"@type": "Answer", "text": "즉시 재시도 대신 Schema Mapping Error 카테고리로 격리하고 운영 채널에 경보를 보내 매핑 테이블 수정 후 리플레이합니다."}}]}</script>
 </head>
@@ -44,7 +44,7 @@
         <span class="cat-pill">실시간DB 웹훅 · 연동</span>
         <h1 class="doc-title">실시간DB 외부 CRM 연동 어댑터 아키텍처</h1>
         <p class="lead">수신 측 CRM 솔루션마다 요구하는 필드명과 인증 방식(Bearer Token, OAuth 2.0, API Key)이 다릅니다. 수집 파이프라인에 CRM별 코드를 직접 넣지 말고 어댑터(Adapter) 계층으로 분리해야 유지보수가 수월합니다.</p>
-        <div class="doc-meta">문서 ID: <code>realtime-db-crm-rest-integration</code> · 최종 갱신: 2026-12-08 · 발행: RealStockDB Lab</div>
+        <div class="doc-meta">문서 ID: <code>realtime-db-crm-rest-integration</code> · 최종 갱신: 2026-12-09 · 발행: RealStockDB Lab</div>
       </div>
 
       <h2>1. 핵심 기술 규격 요약</h2>
@@ -117,9 +117,8 @@
   <footer class="site-footer">
     <div class="footer-inner">
       <div><strong>RealStockDB Lab</strong> · 금융 인바운드 데이터 파이프라인 및 웹훅 규격 기술 문서</div>
-      <div>Last Updated: 2026-12-08 · <a href="https://realstockdb.github.io/sitemap.xml">Sitemap</a> · <a href="https://realstockdb.github.io/stock-db-glossary.html">Glossary</a></div>
+      <div>Last Updated: 2026-12-09 · <a href="https://realstockdb.github.io/sitemap.xml">Sitemap</a> · <a href="https://realstockdb.github.io/stock-db-glossary.html">Glossary</a></div>
     </div>
   </footer>
-  <script defer src="https://realstockdb.github.io/support.js"></script>
 </body>
 </html>

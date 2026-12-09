@@ -13,7 +13,7 @@
   <meta property="og:description" content="실시간주식DB 인바운드 이벤트가 수집·검증·정규화·전달되는 End-to-End 파이프라인 구조와 계층별 설계 기준을 정의합니다.">
   <meta property="og:url" content="https://realstockdb.github.io/realtime-stock-db-architecture.html">
   <link rel="stylesheet" href="https://realstockdb.github.io/style.css">
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "실시간주식DB 수집 · 전송 파이프라인 아키텍처", "description": "실시간주식DB 인바운드 이벤트가 수집·검증·정규화·전달되는 End-to-End 파이프라인 구조와 계층별 설계 기준을 정의합니다.", "datePublished": "2026-12-08", "dateModified": "2026-12-08", "author": {"@type": "Organization", "name": "RealStockDB Lab"}, "publisher": {"@type": "Organization", "name": "RealStockDB Lab"}, "mainEntityOfPage": "https://realstockdb.github.io/realtime-stock-db-architecture.html"}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "실시간주식DB 수집 · 전송 파이프라인 아키텍처", "description": "실시간주식DB 인바운드 이벤트가 수집·검증·정규화·전달되는 End-to-End 파이프라인 구조와 계층별 설계 기준을 정의합니다.", "datePublished": "2026-12-09", "dateModified": "2026-12-09", "author": {"@type": "Organization", "name": "RealStockDB Lab"}, "publisher": {"@type": "Organization", "name": "RealStockDB Lab"}, "mainEntityOfPage": "https://realstockdb.github.io/realtime-stock-db-architecture.html"}</script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "RealStockDB Docs", "item": "https://realstockdb.github.io/"}, {"@type": "ListItem", "position": 2, "name": "실시간주식DB 아키텍처", "item": "https://realstockdb.github.io/realtime-stock-db-architecture.html"}, {"@type": "ListItem", "position": 3, "name": "실시간주식DB 아키텍처 표준 규격서", "item": "https://realstockdb.github.io/realtime-stock-db-architecture.html"}]}</script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "실시간주식DB 파이프라인에서 동기 처리 대신 비동기 큐를 권장하는 이유는 무엇인가요?", "acceptedAnswer": {"@type": "Answer", "text": "수신 측 CRM 서버의 일시적 지연이나 점검이 발생하더라도 인바운드 제출 성공률에 영향을 주지 않고, 백오프 재시도를 통해 100% 전달률을 보장하기 위함입니다."}}, {"@type": "Question", "name": "UUIDv4 대신 UUIDv7을 이벤트 식별자로 쓰는 이점이 있나요?", "acceptedAnswer": {"@type": "Answer", "text": "UUIDv7은 앞부분에 밀리초 타임스탬프가 포함되어 시간순 정렬이 가능하므로 관계형 DB 인덱스 단편화를 크게 줄여줍니다."}}]}</script>
 </head>
@@ -44,7 +44,7 @@
         <span class="cat-pill">실시간주식DB 아키텍처</span>
         <h1 class="doc-title">실시간주식DB 수집 · 전송 파이프라인 아키텍처</h1>
         <p class="lead">실시간주식DB 파이프라인은 사용자의 명시적 옵트인 요청이 발생한 시점부터 최종 수신 시스템(CRM 또는 사내 DB)에 적재되기까지 지연과 유실을 최소화하도록 설계된 4계층 이벤트 아키텍처입니다.</p>
-        <div class="doc-meta">문서 ID: <code>realtime-stock-db-architecture</code> · 최종 갱신: 2026-12-08 · 발행: RealStockDB Lab</div>
+        <div class="doc-meta">문서 ID: <code>realtime-stock-db-architecture</code> · 최종 갱신: 2026-12-09 · 발행: RealStockDB Lab</div>
       </div>
 
       <h2>1. 핵심 기술 규격 요약</h2>
@@ -108,9 +108,8 @@
   <footer class="site-footer">
     <div class="footer-inner">
       <div><strong>RealStockDB Lab</strong> · 금융 인바운드 데이터 파이프라인 및 웹훅 규격 기술 문서</div>
-      <div>Last Updated: 2026-12-08 · <a href="https://realstockdb.github.io/sitemap.xml">Sitemap</a> · <a href="https://realstockdb.github.io/stock-db-glossary.html">Glossary</a></div>
+      <div>Last Updated: 2026-12-09 · <a href="https://realstockdb.github.io/sitemap.xml">Sitemap</a> · <a href="https://realstockdb.github.io/stock-db-glossary.html">Glossary</a></div>
     </div>
   </footer>
-  <script defer src="https://realstockdb.github.io/support.js"></script>
 </body>
 </html>

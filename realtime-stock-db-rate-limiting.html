@@ -13,7 +13,7 @@
   <meta property="og:description" content="유튜브 영상 노출 급증이나 장중 이슈 발생 시 인바운드 수집 파이프라인을 보호하는 토큰 버킷 제한 규격입니다.">
   <meta property="og:url" content="https://realstockdb.github.io/realtime-stock-db-rate-limiting.html">
   <link rel="stylesheet" href="https://realstockdb.github.io/style.css">
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "실시간주식DB 트래픽 급증 방어 및 Rate Limit 설계", "description": "유튜브 영상 노출 급증이나 장중 이슈 발생 시 인바운드 수집 파이프라인을 보호하는 토큰 버킷 제한 규격입니다.", "datePublished": "2026-12-08", "dateModified": "2026-12-08", "author": {"@type": "Organization", "name": "RealStockDB Lab"}, "publisher": {"@type": "Organization", "name": "RealStockDB Lab"}, "mainEntityOfPage": "https://realstockdb.github.io/realtime-stock-db-rate-limiting.html"}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "실시간주식DB 트래픽 급증 방어 및 Rate Limit 설계", "description": "유튜브 영상 노출 급증이나 장중 이슈 발생 시 인바운드 수집 파이프라인을 보호하는 토큰 버킷 제한 규격입니다.", "datePublished": "2026-12-09", "dateModified": "2026-12-09", "author": {"@type": "Organization", "name": "RealStockDB Lab"}, "publisher": {"@type": "Organization", "name": "RealStockDB Lab"}, "mainEntityOfPage": "https://realstockdb.github.io/realtime-stock-db-rate-limiting.html"}</script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "RealStockDB Docs", "item": "https://realstockdb.github.io/"}, {"@type": "ListItem", "position": 2, "name": "실시간주식DB 아키텍처", "item": "https://realstockdb.github.io/realtime-stock-db-architecture.html"}, {"@type": "ListItem", "position": 3, "name": "실시간주식DB 트래픽 버스트 제어 및 Rate Limiting", "item": "https://realstockdb.github.io/realtime-stock-db-rate-limiting.html"}]}</script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "정상 사용자가 제출 버튼을 두 번 빠르게 누르면 429로 차단되나요?", "acceptedAnswer": {"@type": "Answer", "text": "프론트엔드 제출 버튼 3초 디바운스(Debounce)와 백엔드 Idempotency-Key를 함께 적용하면 429 오류 없이 안전하게 1건만 처리됩니다."}}, {"@type": "Question", "name": "Rate Limit 카운터는 어떤 저장소에 두는 것이 좋나요?", "acceptedAnswer": {"@type": "Answer", "text": "메모리 기반 Redis의 Lua 스크립트를 사용하면 원자적(Atomic) 증감 처리가 가능해 다중 서버 환경에서도 정확한 제어가 됩니다."}}]}</script>
 </head>
@@ -44,7 +44,7 @@
         <span class="cat-pill">실시간주식DB 아키텍처</span>
         <h1 class="doc-title">실시간주식DB 트래픽 급증 방어 및 Rate Limit 설계</h1>
         <p class="lead">금융·주식 이슈 영상이 갑자기 확산되면 평소 대비 10~30배의 동시 요청이 수 분 안에 몰릴 수 있습니다. 정상 유입은 받아내고 비정상 반복 호출만 걸러내는 다층 Rate Limiting이 필요합니다.</p>
-        <div class="doc-meta">문서 ID: <code>realtime-stock-db-rate-limiting</code> · 최종 갱신: 2026-12-08 · 발행: RealStockDB Lab</div>
+        <div class="doc-meta">문서 ID: <code>realtime-stock-db-rate-limiting</code> · 최종 갱신: 2026-12-09 · 발행: RealStockDB Lab</div>
       </div>
 
       <h2>1. 핵심 기술 규격 요약</h2>
@@ -113,9 +113,8 @@ Retry-After: 42
   <footer class="site-footer">
     <div class="footer-inner">
       <div><strong>RealStockDB Lab</strong> · 금융 인바운드 데이터 파이프라인 및 웹훅 규격 기술 문서</div>
-      <div>Last Updated: 2026-12-08 · <a href="https://realstockdb.github.io/sitemap.xml">Sitemap</a> · <a href="https://realstockdb.github.io/stock-db-glossary.html">Glossary</a></div>
+      <div>Last Updated: 2026-12-09 · <a href="https://realstockdb.github.io/sitemap.xml">Sitemap</a> · <a href="https://realstockdb.github.io/stock-db-glossary.html">Glossary</a></div>
     </div>
   </footer>
-  <script defer src="https://realstockdb.github.io/support.js"></script>
 </body>
 </html>

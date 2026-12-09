@@ -13,7 +13,7 @@
   <meta property="og:description" content="공백·하이픈·특수문자 차이를 통일하고 중복 대조용 단방향 해시를 생성하는 실시간DB 전처리 파이프라인 규격입니다.">
   <meta property="og:url" content="https://realstockdb.github.io/realtime-db-normalization-hashing.html">
   <link rel="stylesheet" href="https://realstockdb.github.io/style.css">
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "실시간DB 입력값 정규화 · 마스킹 · 해싱 처리 표준", "description": "공백·하이픈·특수문자 차이를 통일하고 중복 대조용 단방향 해시를 생성하는 실시간DB 전처리 파이프라인 규격입니다.", "datePublished": "2026-12-08", "dateModified": "2026-12-08", "author": {"@type": "Organization", "name": "RealStockDB Lab"}, "publisher": {"@type": "Organization", "name": "RealStockDB Lab"}, "mainEntityOfPage": "https://realstockdb.github.io/realtime-db-normalization-hashing.html"}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "실시간DB 입력값 정규화 · 마스킹 · 해싱 처리 표준", "description": "공백·하이픈·특수문자 차이를 통일하고 중복 대조용 단방향 해시를 생성하는 실시간DB 전처리 파이프라인 규격입니다.", "datePublished": "2026-12-09", "dateModified": "2026-12-09", "author": {"@type": "Organization", "name": "RealStockDB Lab"}, "publisher": {"@type": "Organization", "name": "RealStockDB Lab"}, "mainEntityOfPage": "https://realstockdb.github.io/realtime-db-normalization-hashing.html"}</script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "RealStockDB Docs", "item": "https://realstockdb.github.io/"}, {"@type": "ListItem", "position": 2, "name": "실시간DB 웹훅 · 연동", "item": "https://realstockdb.github.io/realtime-db-webhook-spec.html"}, {"@type": "ListItem", "position": 3, "name": "실시간DB 필드 정규화 및 개인정보 해싱 규격", "item": "https://realstockdb.github.io/realtime-db-normalization-hashing.html"}]}</script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "해시 생성 시 매번 랜덤 솔트(Salt)를 넣으면 어떻게 되나요?", "acceptedAnswer": {"@type": "Answer", "text": "비밀번호 저장과 달리 중복 대조용 지문(Fingerprint)은 같은 입력에 같은 해시가 나와야 하므로 레코드별 랜덤 솔트 대신 안전한 서버 전용 고정 Pepper 키를 사용합니다."}}, {"@type": "Question", "name": "Unicode NFC 정규화가 한글 처리에서 왜 중요한가요?", "acceptedAnswer": {"@type": "Answer", "text": "macOS와 Windows 간 한글 자모 조합 방식(NFD vs NFC) 차이로 같은 한글 단어가 다르게 비교되는 버그를 방지합니다."}}]}</script>
 </head>
@@ -44,7 +44,7 @@
         <span class="cat-pill">실시간DB 웹훅 · 연동</span>
         <h1 class="doc-title">실시간DB 입력값 정규화 · 마스킹 · 해싱 처리 표준</h1>
         <p class="lead">동일한 사용자가 하이픈이나 공백 유무를 다르게 입력해도 시스템이 같은 엔티티로 인식하려면, 저장 및 해싱 전에 엄격한 정규화(Canonicalization) 단계를 거쳐야 합니다.</p>
-        <div class="doc-meta">문서 ID: <code>realtime-db-normalization-hashing</code> · 최종 갱신: 2026-12-08 · 발행: RealStockDB Lab</div>
+        <div class="doc-meta">문서 ID: <code>realtime-db-normalization-hashing</code> · 최종 갱신: 2026-12-09 · 발행: RealStockDB Lab</div>
       </div>
 
       <h2>1. 핵심 기술 규격 요약</h2>
@@ -109,9 +109,8 @@ def build_dedupe_fingerprint(raw_value: str, secret_pepper: bytes) -&gt; str:
   <footer class="site-footer">
     <div class="footer-inner">
       <div><strong>RealStockDB Lab</strong> · 금융 인바운드 데이터 파이프라인 및 웹훅 규격 기술 문서</div>
-      <div>Last Updated: 2026-12-08 · <a href="https://realstockdb.github.io/sitemap.xml">Sitemap</a> · <a href="https://realstockdb.github.io/stock-db-glossary.html">Glossary</a></div>
+      <div>Last Updated: 2026-12-09 · <a href="https://realstockdb.github.io/sitemap.xml">Sitemap</a> · <a href="https://realstockdb.github.io/stock-db-glossary.html">Glossary</a></div>
     </div>
   </footer>
-  <script defer src="https://realstockdb.github.io/support.js"></script>
 </body>
 </html>
